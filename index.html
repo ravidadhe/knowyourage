@@ -138,9 +138,6 @@
         <button data-tab="lifegrid" class="nav-tab-btn px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
           Life Grid
         </button>
-        <button data-tab="milestones" class="nav-tab-btn px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
-          Milestones
-        </button>
         <button data-tab="compare" class="nav-tab-btn px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
           Compare
         </button>
@@ -557,32 +554,61 @@
           </div>
         </div>
 
-        <!-- ROW 3B (6 cols): India Eligibility & Key Legal Ages -->
-        <div id="card-india-eligibility" class="bento-card lg:col-span-6 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-2 mb-4">
+        <!-- ROW 3B (6 cols): Relatable Life Stats -->
+        <div id="card-bio-stats" class="bento-card lg:col-span-6 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-5">
             <div>
               <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
-                <span>🇮🇳</span> India Eligibility &amp; Legal Milestones
+                <span>💓</span> Relatable Life Stats
               </h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Instant status for key civic, legal &amp; career ages in India</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Estimated biological &amp; time stats since birth</p>
             </div>
-            <div class="flex items-center gap-2">
-              <span id="indiaEligibilitySummary" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/25 tabular-nums whitespace-nowrap">
-                0 / 6
-              </span>
-              <button type="button" data-share-target="card-india-eligibility" data-share-title="india-eligibility" title="Share this card as Image" class="no-capture card-share-btn px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1 transition-colors">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-                <span class="hidden sm:inline">Share</span>
-              </button>
-            </div>
+            <button type="button" data-share-target="card-bio-stats" data-share-title="relatable-life-stats" title="Share this card as Image" class="no-capture card-share-btn px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+              <span class="hidden sm:inline">Share</span>
+            </button>
           </div>
 
-          <div id="indiaEligibilityGrid" class="space-y-2.5">
-            <!-- Populated dynamically via JS -->
+          <div class="grid grid-cols-2 gap-3.5 my-auto">
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Est. Heartbeats</span>
+                <span class="text-lg">💓</span>
+              </div>
+              <div id="statHeartbeats" class="font-display font-extrabold text-xl sm:text-2xl text-rose-500 tabular-nums mt-2">0</div>
+              <div class="text-[10px] text-slate-400 mt-1">~72 beats / min</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Est. Breaths</span>
+                <span class="text-lg">🌬️</span>
+              </div>
+              <div id="statBreaths" class="font-display font-extrabold text-xl sm:text-2xl text-sky-500 tabular-nums mt-2">0</div>
+              <div class="text-[10px] text-slate-400 mt-1">~16 breaths / min</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Hours Slept</span>
+                <span class="text-lg">😴</span>
+              </div>
+              <div id="statSleep" class="font-display font-extrabold text-xl sm:text-2xl text-violet-500 tabular-nums mt-2">0</div>
+              <div class="text-[10px] text-slate-400 mt-1">~1/3 of life</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Days Lived</span>
+                <span class="text-lg">📅</span>
+              </div>
+              <div id="statDays" class="font-display font-extrabold text-xl sm:text-2xl text-emerald-500 tabular-nums mt-2">0</div>
+              <div class="text-[10px] text-slate-400 mt-1">Counting up daily</div>
+            </div>
           </div>
 
           <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-            *General age thresholds under Indian law; specific exams or state rules may have additional criteria.
+            *Biological estimates based on average resting heart rate, breathing rate &amp; sleep cycle.
           </p>
         </div>
 
@@ -682,82 +708,7 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- TAB 3: MILESTONES (LIFE STATS & SPACE AGE)                -->
-    <!-- ========================================================= -->
-    <div id="tab-milestones" class="tab-panel hidden space-y-5">
-      <!-- Relatable Life Stats -->
-      <section id="card-bio-stats" class="rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6">
-        <div class="flex items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Relatable Life Stats</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Estimated biological &amp; time milestones since the day you were born</p>
-          </div>
-          <button type="button" data-share-target="card-bio-stats" data-share-title="biological-life-stats" title="Share this card as Image" class="no-capture card-share-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-            <span>Share</span>
-          </button>
-        </div>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bento-card rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-5">
-            <div class="text-2xl mb-2">💓</div>
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Est. Heartbeats (~72/min)</div>
-            <div id="statHeartbeats" class="font-display font-extrabold text-xl sm:text-2xl text-rose-500 tabular-nums mt-1">0</div>
-          </div>
-          <div class="bento-card rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-5">
-            <div class="text-2xl mb-2">🌬️</div>
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Est. Breaths (~16/min)</div>
-            <div id="statBreaths" class="font-display font-extrabold text-xl sm:text-2xl text-sky-500 tabular-nums mt-1">0</div>
-          </div>
-          <div class="bento-card rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-5">
-            <div class="text-2xl mb-2">😴</div>
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Hours Slept (~1/3 life)</div>
-            <div id="statSleep" class="font-display font-extrabold text-xl sm:text-2xl text-violet-500 tabular-nums mt-1">0</div>
-          </div>
-          <div class="bento-card rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-5">
-            <div class="text-2xl mb-2">📅</div>
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Days Lived</div>
-            <div id="statDays" class="font-display font-extrabold text-xl sm:text-2xl text-emerald-500 tabular-nums mt-1">0</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Upcoming Numeric Milestones -->
-      <section id="card-iconic-milestones" class="rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6">
-        <div class="flex items-center justify-between gap-2 mb-5">
-          <div>
-            <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Iconic Life Milestones</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Save these quirky dates in your calendar</p>
-          </div>
-          <button type="button" data-share-target="card-iconic-milestones" data-share-title="iconic-milestones" title="Share this card as Image" class="no-capture card-share-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-            <span>Share</span>
-          </button>
-        </div>
-        <div id="milestonesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Populated by JS -->
-        </div>
-      </section>
-
-      <!-- Your Age in Space -->
-      <section id="card-space-age" class="rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6">
-        <div class="flex items-center justify-between gap-2 mb-5">
-          <div>
-            <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Your Age in Space 🚀</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">How many orbits you've completed around the Sun (or Earth for Moon)</p>
-          </div>
-          <button type="button" data-share-target="card-space-age" data-share-title="space-age" title="Share this card as Image" class="no-capture card-share-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-            <span>Share</span>
-          </button>
-        </div>
-        <div id="spaceAgeGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          <!-- Populated by JS -->
-        </div>
-      </section>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- TAB 4: COMPARE TWO AGES                                   -->
+    <!-- TAB 3: COMPARE TWO AGES                                   -->
     <!-- ========================================================= -->
     <div id="tab-compare" class="tab-panel hidden">
       <section class="rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
@@ -825,7 +776,7 @@
 
   <!-- Mobile App-Like Sticky Bottom Tab Bar -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#0b101d]/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 px-2 pb-safe">
-    <div class="grid grid-cols-4 h-16">
+    <div class="grid grid-cols-3 h-16">
       <button data-tab="overview" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-indigo-600 dark:text-indigo-400 font-semibold text-[11px]">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -837,12 +788,6 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
         </svg>
         Life Grid
-      </button>
-      <button data-tab="milestones" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium text-[11px]">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-        Milestones
       </button>
       <button data-tab="compare" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium text-[11px]">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -929,13 +874,6 @@
       'Rat 🐀', 'Ox 🐂', 'Tiger 🐅', 'Rabbit 🐇', 'Dragon 🐉', 'Snake 🐍',
       'Horse 🐎', 'Goat 🐐', 'Monkey 🐒', 'Rooster 🐓', 'Dog 🐕', 'Pig 🐖'
     ];
-    const PLANETS = [
-      { name: 'Moon', emoji: '🌙', periodDays: 29.53, desc: 'Lunar cycles' },
-      { name: 'Mercury', emoji: '☿️', periodDays: 87.97, desc: 'Fastest planet' },
-      { name: 'Venus', emoji: '♀️', periodDays: 224.7, desc: 'Morning star' },
-      { name: 'Mars', emoji: '♂️', periodDays: 686.98, desc: 'Red planet' },
-      { name: 'Jupiter', emoji: '♃', periodDays: 4332.59, desc: 'Gas giant' },
-    ];
 
     const VEDIC_RASHIS = [
       { name: 'Makar', english: 'Capricorn', symbol: '♑', graha: 'Shani (Saturn)', tatva: 'Prithvi (Earth)', letters: 'Bho, Ja, Ji, Khi, Khu, Khe, Kho, Ga, Gi', trait: 'Disciplined, ambitious & quietly unstoppable.' },
@@ -950,15 +888,6 @@
       { name: 'Tula', english: 'Libra', symbol: '♎', graha: 'Shukra (Venus)', tatva: 'Vayu (Air)', letters: 'Ra, Ri, Ru, Re, Ro, Ta, Ti, Tu, Te', trait: 'Balanced, charming & seeks harmony in life.' },
       { name: 'Vrishchik', english: 'Scorpio', symbol: '♏', graha: 'Mangal (Mars)', tatva: 'Jal (Water)', letters: 'To, Na, Ni, Nu, Ne, No, Ya, Yi, Yu', trait: 'Passionate, resilient & fiercely determined.' },
       { name: 'Dhanu', english: 'Sagittarius', symbol: '♐', graha: 'Guru (Jupiter)', tatva: 'Agni (Fire)', letters: 'Ye, Yo, Bha, Bhi, Bhu, Dha, Pha, Dha, Bhe', trait: 'Optimistic, wise & loves new adventures.' },
-    ];
-
-    const INDIA_ELIGIBILITY = [
-      { age: 18, icon: '🗳️', title: 'Voting, Driving Licence & PAN', detail: 'Voter ID, LMV Driving Licence & legal adulthood' },
-      { age: 21, icon: '🏛️', title: 'UPSC / Civil Services & Marriage', detail: 'Minimum age for IAS/IPS/IFS & standard marriage age' },
-      { age: 25, icon: '📜', title: 'Lok Sabha & Vidhan Sabha', detail: 'Eligible to contest MP / MLA elections in India' },
-      { age: 30, icon: '⚖️', title: 'Rajya Sabha Member', detail: 'Eligible for Upper House of Parliament' },
-      { age: 35, icon: '🇮🇳', title: 'President / Governor of India', detail: 'Constitutional minimum age for highest offices' },
-      { age: 60, icon: '🌿', title: 'Senior Citizen Benefits', detail: 'Higher FD interest, tax slab perks & senior concessions' },
     ];
 
     const LIFE_MILESTONES = [
@@ -1154,42 +1083,6 @@
     // =========================================================================
     // 4. CORE RENDERERS
     // =========================================================================
-    function renderIndiaEligibility(dob, now) {
-      let unlockedCount = 0;
-      const html = INDIA_ELIGIBILITY.map(item => {
-        const targetDate = new Date(dob.getFullYear() + item.age, dob.getMonth(), dob.getDate());
-        const eligible = now >= targetDate;
-        if (eligible) unlockedCount++;
-
-        let statusBadge = '';
-        if (eligible) {
-          statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 whitespace-nowrap">Eligible ✓</span>`;
-        } else {
-          const diff = getExactDiff(now, targetDate);
-          const waitText = diff.years > 0 ? `In ${diff.years}y ${diff.months}m` : `In ${diff.months}m ${diff.days}d`;
-          statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 whitespace-nowrap tabular-nums">${waitText}</span>`;
-        }
-
-        return `
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border ${eligible ? 'border-emerald-200/80 dark:border-emerald-500/25' : 'border-slate-200/80 dark:border-slate-800'} px-3.5 py-2.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center text-base shrink-0">${item.icon}</span>
-              <div class="min-w-0">
-                <div class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">
-                  <span class="text-indigo-600 dark:text-indigo-400 mr-1">${item.age}+</span> ${item.title}
-                </div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${item.detail}</div>
-              </div>
-            </div>
-            ${statusBadge}
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('indiaEligibilityGrid').innerHTML = html;
-      document.getElementById('indiaEligibilitySummary').textContent = `${unlockedCount} / ${INDIA_ELIGIBILITY.length}`;
-    }
-
     function renderLifeJourneyBar(dob, now, ageYearsFloat) {
       const clampedPct = Math.min(100, Math.max(0, ageYearsFloat));
       document.getElementById('journeyCurrentBadge').textContent = `${clampedPct.toFixed(1)}% of Century`;
@@ -1440,47 +1333,11 @@
       document.getElementById('genCentury').textContent = birthYear >= 2001 ? '21st Century' : '20th Century';
       document.getElementById('genTurningYear').textContent = `${now.getFullYear() - birthYear} yrs`;
 
-      // India Eligibility, Stage Bars & Compact Year Grid
-      renderIndiaEligibility(dob, now);
+      // Stage Bars, Compact Year Grid & Relatable Life Stats
       renderLifeJourneyBar(dob, now, ageYearsFloat);
       renderCompactYearGrid(dob, ageDiff.years);
-
-      // Milestones Tab: Sleep & Total Days
       document.getElementById('statSleep').textContent = formatNum((totalDays * 24) / 3);
       document.getElementById('statDays').textContent = formatNum(totalDays);
-
-      const milestones = [
-        { title: '10,000 Days Old', date: new Date(dob.getTime() + 10000 * 86400000) },
-        { title: '15,000 Days Old', date: new Date(dob.getTime() + 15000 * 86400000) },
-        { title: '20,000 Days Old', date: new Date(dob.getTime() + 20000 * 86400000) },
-        { title: '1 Billion Seconds', date: new Date(dob.getTime() + 1000000000 * 1000) },
-      ];
-      document.getElementById('milestonesGrid').innerHTML = milestones.map(m => {
-        const passed = now >= m.date;
-        return `
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-800 dark:text-slate-200">${m.title}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${passed ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300'}">
-                ${passed ? 'Reached ✓' : 'Upcoming'}
-              </span>
-            </div>
-            <div class="font-display font-bold text-base text-slate-900 dark:text-white">${formatDisplayDate(m.date)}</div>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('spaceAgeGrid').innerHTML = PLANETS.map(p => {
-        const pAge = totalDays / p.periodDays;
-        return `
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 text-center">
-            <div class="text-2xl mb-1">${p.emoji}</div>
-            <div class="text-xs font-bold text-slate-700 dark:text-slate-300">${p.name}</div>
-            <div class="font-display font-extrabold text-xl text-indigo-600 dark:text-indigo-400 tabular-nums mt-1">${pAge.toFixed(1)}</div>
-            <div class="text-[10px] text-slate-500 dark:text-slate-400">${p.desc}</div>
-          </div>
-        `;
-      }).join('');
 
       // Update Share Card Hidden DOM
       document.getElementById('cardAgeBig').textContent = `${ageDiff.years} Years`;
