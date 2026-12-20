@@ -1,507 +1,1778 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>knowyourage.in — Interactive Life &amp; Age Utility Hub</title>
+  <meta name="description" content="Calculate your exact live age down to the millisecond, explore your life in years, space age, India eligibility checks, and compare ages with friends." />
 
-<link rel="icon" type="image/png" href="favicon.png">
-<title>Age Calculator – Calculate Your Exact Age | KnowYourAge</title>
-<meta name="description" content="Calculate your exact age in years, months, days, hours, minutes and seconds. Find your next birthday, birth day, zodiac sign and life statistics with KnowYourAge.">
-<meta name="keywords" content="age calculator, exact age calculator, birthday calculator, age in days, age in hours, birthday countdown, KnowYourAge">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://knowyourage.in/">
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"KnowYourAge Age Calculator",
-  "url":"https://knowyourage.in/",
-  "applicationCategory":"UtilitiesApplication",
-  "operatingSystem":"Any",
-  "description":"Free online age calculator for exact age, birthday countdown, birth day, zodiac sign and life statistics."
-}
-</script>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --ink:#182238;
-  --muted:#69758b;
-  --line:#e2e6ef;
-  --bg:#f3f5fa;
-  --blue:#5869f2;
-  --purple:#8057e8;
-  --soft:#f6f7ff;
-}
-html{scroll-behavior:smooth}
-body{
-  min-height:100vh;
-  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  background:var(--bg);
-  color:var(--ink);
-  padding:22px;
-}
-.site{
-  width:min(1080px,100%);
-  margin:auto;
-}
+  <!-- html2canvas CDN for Per-Card Image Share & Story Card Download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-/* ================= TOP: CALCULATOR ================= */
-.calculator{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:28px;
-  box-shadow:0 20px 60px rgba(31,43,74,.12);
-  overflow:hidden;
-}
+  <style>
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.6); }
 
-.topbar{
-  padding:24px 34px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #edf0f5;
-}
-.brand{
-  font-size:19px;
-  font-weight:900;
-  letter-spacing:-.5px;
-}
-.brand span{color:var(--blue)}
-.resume-link small{display:block;margin-top:2px;font-size:8px;font-weight:800;letter-spacing:.5px}.badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;
-  padding:8px 12px;
-  border-radius:999px;
-  background:#f0f2ff;
-  color:#5865d8;
-  font-size:11px;
-  font-weight:850;
-  letter-spacing:.7px;
-}
+    /* Smooth tab reveal animation */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel.active {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
 
-.calc-body{
-  padding:44px 48px 50px;
-  max-width:820px;
-  margin:auto;
-}
-.calc-title{text-align:center}
-.calc-title h1{
-  font-size:clamp(38px,6vw,58px);
-  line-height:1;
-  letter-spacing:-2.8px;
-}
-.calc-title h1 span{color:var(--blue)}
-.calc-title p{
-  color:var(--muted);
-  margin-top:13px;
-  font-size:15px;
-}
+    /* Tabular numbers for zero-jitter live ticking counters */
+    .tabular-nums { font-variant-numeric: tabular-nums; }
 
-.form{
-  margin:32px auto 0;
-  max-width:600px;
-}
-label{
-  display:block;
-  margin-bottom:9px;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:#5d687e;
-}
-input{
-  width:100%;
-  height:70px;
-  border:2px solid #dce1eb;
-  border-radius:17px;
-  padding:0 20px;
-  background:#fbfcff;
-  color:var(--ink);
-  font-size:20px;
-  font-weight:650;
-  outline:none;
-  cursor:pointer;
-}
-input:hover{border-color:#aab3ff}
-input:focus{
-  border-color:var(--blue);
-  box-shadow:0 0 0 5px rgba(88,105,242,.11);
-}
-input::-webkit-calendar-picker-indicator{
-  width:28px;height:28px;cursor:pointer;
-}
-button{
-  width:100%;
-  height:58px;
-  margin-top:16px;
-  border:0;
-  border-radius:16px;
-  color:#fff;
-  background:linear-gradient(135deg,var(--blue),var(--purple));
-  font-size:16px;
-  font-weight:850;
-  cursor:pointer;
-  box-shadow:0 12px 25px rgba(88,105,242,.22);
-}
-button:hover{transform:translateY(-1px);filter:brightness(.98)}
+    /* Compact Year Grid (10 years per row x 8 rows = 80 years) */
+    .year-grid-container {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .year-grid-container {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 6px;
+      }
+    }
+    .year-cell {
+      border-radius: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+    .year-cell:hover {
+      transform: translateY(-2px) scale(1.04);
+      z-index: 10;
+    }
 
-.result{
-  display:none;
-  margin-top:28px;
-  padding:24px;
-  border:1px solid #e2e5f5;
-  border-radius:22px;
-  background:linear-gradient(180deg,#f7f8ff,#fbfbfd);
-}
-.result.show{display:block}
-.live-label{
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1.5px;
-  color:var(--blue);
-}
-.age{
-  font-size:clamp(28px,5vw,38px);
-  font-weight:950;
-  margin-top:5px;
-  letter-spacing:-1px;
-}
-.live-clock{
-  margin-top:5px;
-  color:var(--muted);
-  font-size:13px;
-  font-weight:700;
-}
+    /* Native date/time picker icon adaptation for dark mode */
+    .dark input[type="date"]::-webkit-calendar-picker-indicator,
+    .dark input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(1) opacity(0.8);
+      cursor: pointer;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+    }
 
-.highlight-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin-top:22px;
-}
-.highlight{
-  background:#fff;
-  border:1px solid #e5e8ef;
-  border-radius:15px;
-  padding:14px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-.highlight .icon{font-size:24px}
-.highlight small{
-  display:block;
-  font-size:8px;
-  letter-spacing:.8px;
-  font-weight:900;
-  color:#8992a4;
-}
-.highlight b{
-  display:block;
-  margin-top:2px;
-  font-size:14px;
-}
-.highlight em{
-  display:block;
-  margin-top:2px;
-  font-size:10px;
-  color:#8992a4;
-  font-style:normal;
-}
-
-.stats-title{
-  margin:22px 0 10px;
-  font-size:13px;
-  color:#536077;
-}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-}
-.stat{
-  background:#fff;
-  border:1px solid #e5e8ef;
-  border-radius:14px;
-  padding:14px;
-}
-.stat b{
-  display:block;
-  font-size:19px;
-}
-.stat span{
-  font-size:9px;
-  color:#7d879a;
-  font-weight:800;
-  letter-spacing:.5px;
-}
-
-/* ================= BOTTOM: SEO CONTENT ================= */
-.content{
-  margin-top:24px;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:26px;
-  box-shadow:0 15px 45px rgba(31,43,74,.07);
-  padding:42px 48px;
-}
-.content .eyebrow{
-  color:var(--blue);
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1.8px;
-  margin-bottom:9px;
-}
-.content h2{
-  font-size:30px;
-  letter-spacing:-1px;
-  margin-bottom:12px;
-}
-.content h3{
-  font-size:20px;
-  margin:32px 0 10px;
-}
-.content p{
-  color:#68748a;
-  font-size:15px;
-  line-height:1.75;
-}
-.steps,.features{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin-top:16px;
-}
-.card{
-  padding:19px;
-  border:1px solid #e5e8ef;
-  background:#fafbff;
-  border-radius:16px;
-}
-.card strong{
-  display:block;
-  margin-bottom:7px;
-  font-size:15px;
-}
-.card p{
-  font-size:13px;
-  line-height:1.55;
-}
-.faq{
-  margin-top:30px;
-  border-top:1px solid #e5e8ef;
-}
-.faq details{
-  padding:16px 0;
-  border-bottom:1px solid #e5e8ef;
-}
-.faq summary{
-  cursor:pointer;
-  font-weight:800;
-}
-.faq p{padding-top:9px}
-.footer{
-  text-align:center;
-  padding:22px 0 10px;
-  color:#7b8497;
-  font-size:12px;
-  font-weight:750;
-}
-
-@media(max-width:720px){
-  body{padding:12px}
-  .topbar{padding:18px 20px}
-  .calc-body{padding:32px 20px 30px}
-  .calc-title h1{letter-spacing:-2px}
-  .highlight-grid,.stats,.steps,.features{grid-template-columns:1fr}
-  .content{padding:30px 22px}
-}
-</style>
+    /* Bento card hover polish */
+    .bento-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+    }
+  </style>
 </head>
+<body class="bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen pb-28 md:pb-16 selection:bg-indigo-500/30 transition-colors duration-200">
 
-<body>
-<div class="site">
-
-  <!-- MAIN CALCULATOR: ALWAYS FIRST -->
-  <section class="calculator">
-    <div class="topbar">
-      <div class="brand"><span>Know</span>YourAge</div>
-      <a class="badge resume-link" href="resume-maker.html" aria-label="Open Simple Resume Maker">
-  <span>SIMPLE RESUME MAKER</span>
-  <small>CLICK HERE</small>
-</a>
-    </div>
-
-    <div class="calc-body">
-      <div class="calc-title">
-        <h1>Know Your <span>Age.</span></h1>
-        <p>Calculate your exact age instantly from your date of birth.</p>
-      </div>
-
-      <div class="form">
-        <label for="dob">DATE OF BIRTH</label>
-        <input id="dob" type="date" aria-label="Select your date of birth">
-        <button onclick="calculateAge()">Calculate My Age <span>→</span></button>
-      </div>
-
-      <div class="result" id="result">
-        <div class="live-label">YOUR EXACT AGE</div>
-        <div class="age" id="ageText">—</div>
-        <div class="live-clock" id="liveAge">00 Years • 00 Months • 00 Days • 00:00:00</div>
-
-        <div class="highlight-grid">
-          <div class="highlight">
-            <span class="icon">🎂</span>
-            <div><small>NEXT BIRTHDAY</small><b id="birthdayCountdown">—</b><em id="birthdayDate">—</em></div>
-          </div>
-          <div class="highlight">
-            <span class="icon">📅</span>
-            <div><small>BORN ON</small><b id="bornDay">—</b><em id="bornDate">—</em></div>
-          </div>
-          <div class="highlight">
-            <span class="icon">♌</span>
-            <div><small>ZODIAC SIGN</small><b id="zodiac">—</b><em id="zodiacRange">—</em></div>
-          </div>
-        </div>
-
-        <div class="stats-title">LIFE STATISTICS</div>
-        <div class="stats">
-          <div class="stat"><b id="months">—</b><span>TOTAL MONTHS</span></div>
-          <div class="stat"><b id="weeks">—</b><span>APPROX. WEEKS</span></div>
-          <div class="stat"><b id="days">—</b><span>TOTAL DAYS</span></div>
-          <div class="stat"><b id="hours">—</b><span>TOTAL HOURS</span></div>
-          <div class="stat"><b id="minutes">—</b><span>TOTAL MINUTES</span></div>
-          <div class="stat"><b id="seconds">—</b><span>TOTAL SECONDS</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEO / INFORMATION: ALWAYS BELOW CALCULATOR -->
-  <section class="content">
-    <div class="eyebrow">ABOUT KNOWYOURAGE</div>
-    <h2>Free Age Calculator</h2>
-    <p>
-      KnowYourAge is a free online age calculator that calculates your exact age from your date of birth.
-      Get your age in years, months and days, plus live hours, minutes and seconds, your next birthday,
-      day of birth, zodiac sign and useful life statistics.
-    </p>
-
-    <h3>How to Calculate Your Age</h3>
-    <div class="steps">
-      <div class="card"><strong>① Select your birth date</strong><p>Choose your date of birth using the date selector.</p></div>
-      <div class="card"><strong>② Calculate your age</strong><p>Press Calculate My Age to process your birth date.</p></div>
-      <div class="card"><strong>③ See your results</strong><p>Get your exact age and detailed statistics instantly.</p></div>
-    </div>
-
-    <h3>What Can You Calculate?</h3>
-    <div class="features">
-      <div class="card"><strong>🎂 Exact Age</strong><p>Years, months and days from your date of birth.</p></div>
-      <div class="card"><strong>⏱️ Live Age</strong><p>Approximate hours, minutes and seconds lived.</p></div>
-      <div class="card"><strong>🎉 Next Birthday</strong><p>See how many days remain until your next birthday.</p></div>
-      <div class="card"><strong>📅 Birth Day</strong><p>Find the day of the week you were born.</p></div>
-      <div class="card"><strong>♌ Zodiac Sign</strong><p>See your zodiac sign and its date range.</p></div>
-      <div class="card"><strong>📊 Life Statistics</strong><p>View total months, weeks, days, hours, minutes and seconds.</p></div>
-    </div>
-
-    <div class="faq">
-      <h3>Frequently Asked Questions</h3>
-      <details><summary>How old am I?</summary><p>Enter your date of birth above and KnowYourAge will calculate your current age.</p></details>
-      <details><summary>Can I calculate my age in days and hours?</summary><p>Yes. The calculator shows approximate total days, hours, minutes and seconds since your birth date.</p></details>
-      <details><summary>How is age calculated?</summary><p>Your birth date is compared with the current date and time to calculate elapsed years, months, days and live time values.</p></details>
-      <details><summary>Is KnowYourAge free?</summary><p>Yes. The age calculator is designed as a free online browser-based tool.</p></details>
-    </div>
-  </section>
-
-  <div class="footer">
-  <div class="footer-links">
-    <a href="about.html">About Us</a>
-    <a href="privacy-policy.html">Privacy Policy</a>
-    <a href="contact.html">Contact Us</a>
+  <!-- Ambient Background Glow -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-500/15 dark:bg-indigo-600/15 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-40 w-96 h-96 bg-violet-500/10 dark:bg-violet-600/15 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-emerald-500/10 dark:bg-emerald-600/10 rounded-full blur-3xl"></div>
   </div>
-  <div>From RD Originals • KnowYourAge.in</div>
-</div>
-</div>
 
-<script>
-let dobDate=null,timer=null;
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-[#090d16]/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-extrabold text-lg tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-emerald-300 bg-clip-text text-transparent">
+            knowyourage.in
+          </span>
+          <span class="hidden sm:block text-[10px] font-medium uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Interactive Life &amp; Age Hub
+          </span>
+        </div>
+      </a>
 
-const zodiacData=[
-["Capricorn","Dec 22 – Jan 19"],["Aquarius","Jan 20 – Feb 18"],
-["Pisces","Feb 19 – Mar 20"],["Aries","Mar 21 – Apr 19"],
-["Taurus","Apr 20 – May 20"],["Gemini","May 21 – Jun 20"],
-["Cancer","Jun 21 – Jul 22"],["Leo","Jul 23 – Aug 22"],
-["Virgo","Aug 23 – Sep 22"],["Libra","Sep 23 – Oct 22"],
-["Scorpio","Oct 23 – Nov 21"],["Sagittarius","Nov 22 – Dec 21"]
-];
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
+        <button data-tab="overview" class="nav-tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm">
+          Overview
+        </button>
+        <button data-tab="lifegrid" class="nav-tab-btn px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+          Life Grid
+        </button>
+        <button data-tab="milestones" class="nav-tab-btn px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+          Milestones
+        </button>
+        <button data-tab="compare" class="nav-tab-btn px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+          Compare
+        </button>
+      </nav>
 
-function getZodiac(month,day){
-  const ranges=[[1,19,0],[2,18,1],[3,20,2],[4,19,3],[5,20,4],[6,20,5],[7,22,6],[8,22,7],[9,22,8],[10,22,9],[11,21,10],[12,21,11]];
-  for(const [m,d,z] of ranges) if(month<m||(month===m&&day<=d)) return zodiacData[(z+11)%12];
-  return zodiacData[0];
-}
-function plural(n,w){return `${n} ${w}${n===1?"":"s"}`}
+      <!-- Right Actions: Copy Link & Theme Toggle -->
+      <div class="flex items-center gap-2">
+        <button id="copyLinkBtn" type="button" title="Copy shareable link with your DOB" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+          </svg>
+          <span id="copyLinkText" class="hidden sm:inline">Copy Link</span>
+        </button>
 
-function calculateAge(){
-  const input=document.getElementById("dob");
-  if(!input.value){alert("Please select your date of birth.");return}
-  const selected=new Date(input.value+"T00:00:00"),now=new Date();
-  if(selected>now){alert("Date of birth cannot be in the future.");return}
-  dobDate=selected;
-  document.getElementById("result").classList.add("show");
+        <button id="themeToggleBtn" type="button" aria-label="Toggle Dark Mode" title="Switch Light / Dark Mode" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-300 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-  const z=getZodiac(selected.getMonth()+1,selected.getDate());
-  document.getElementById("zodiac").textContent=z[0];
-  document.getElementById("zodiacRange").textContent=z[1];
-  document.getElementById("bornDay").textContent=selected.toLocaleDateString("en-US",{weekday:"long"});
-  document.getElementById("bornDate").textContent=selected.toLocaleDateString("en-US",{day:"numeric",month:"long",year:"numeric"});
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-6">
 
-  updateAge();
-  clearInterval(timer);
-  timer=setInterval(updateAge,1000);
-}
+    <!-- Zero-Scroll Hero Input Card (Compact on Mobile) -->
+    <section class="relative overflow-hidden rounded-3xl bg-white/95 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 shadow-xl shadow-slate-200/40 dark:shadow-none p-4 sm:p-6 backdrop-blur-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
+        <div class="space-y-1.5 max-w-xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-[11px] font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Live Millisecond Precision Engine
+          </div>
+          <h1 class="font-display text-xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Every second of your life, visualized.
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 hidden sm:block">
+            Type your Date of Birth directly (<span class="font-semibold text-slate-800 dark:text-slate-200">DD/MM/YYYY</span>) or pick from the calendar to unlock live stats, Vedic Rashi, India eligibility &amp; shareable card images.
+          </p>
+        </div>
 
-function updateAge(){
-  if(!dobDate)return;
-  const now=new Date();
-  let years=now.getFullYear()-dobDate.getFullYear();
-  let months=now.getMonth()-dobDate.getMonth();
-  let days=now.getDate()-dobDate.getDate();
+        <!-- Direct-Type Date + Calendar Picker + Optional Time Form -->
+        <div class="w-full lg:w-auto flex flex-col gap-2.5">
+          <form id="dobForm" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div class="flex flex-1 gap-2">
+              <!-- Direct Type DD/MM/YYYY + Synced Calendar Button -->
+              <div class="relative flex-1 sm:w-52 flex items-center rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:border-transparent transition-all overflow-hidden">
+                <label for="dobTextInput" class="sr-only">Date of Birth (DD/MM/YYYY)</label>
+                <input
+                  type="text"
+                  id="dobTextInput"
+                  inputmode="numeric"
+                  maxlength="10"
+                  placeholder="DD/MM/YYYY"
+                  autocomplete="off"
+                  class="w-full h-11 sm:h-12 pl-3.5 pr-10 bg-transparent text-slate-900 dark:text-white font-semibold text-sm tracking-wide focus:outline-none tabular-nums"
+                />
+                <!-- Native Calendar Picker Triggered via Icon -->
+                <div class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 transition-colors cursor-pointer" title="Open Calendar Picker">
+                  <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <input
+                    type="date"
+                    id="dobInput"
+                    aria-label="Pick Date from Calendar"
+                    class="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+                  />
+                </div>
+              </div>
 
-  if(days<0){months--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
-  if(months<0){years--;months+=12}
+              <!-- Optional Birth Time -->
+              <div class="relative w-28 sm:w-32" title="Optional: Birth Time for exact seconds">
+                <label for="tobInput" class="sr-only">Birth Time (Optional)</label>
+                <input
+                  type="time"
+                  id="tobInput"
+                  value="00:00"
+                  class="w-full h-11 sm:h-12 px-2.5 sm:px-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                />
+              </div>
+            </div>
 
-  const diff=now-dobDate;
-  const totalDays=Math.floor(diff/86400000);
-  const totalHours=Math.floor(diff/3600000);
-  const totalMinutes=Math.floor(diff/60000);
-  const totalSeconds=Math.floor(diff/1000);
+            <button
+              type="submit"
+              class="h-11 sm:h-12 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+            >
+              <span>Calculate</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </form>
 
-  document.getElementById("ageText").textContent=`${years} Years, ${months} Months, ${days} Days`;
+          <!-- Error Message -->
+          <div id="errorMsg" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400"></div>
 
-  const hh=String(Math.floor((diff%86400000)/3600000)).padStart(2,"0");
-  const mm=String(Math.floor((diff%3600000)/60000)).padStart(2,"0");
-  const ss=String(Math.floor((diff%60000)/1000)).padStart(2,"0");
-  document.getElementById("liveAge").textContent=`${years} Years • ${months} Months • ${days} Days • ${hh}:${mm}:${ss}`;
+          <!-- Quick Presets & Global Story Card Download -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-slate-500 dark:text-slate-400 font-medium mr-0.5">Quick try:</span>
+              <button type="button" data-preset="15/08/1995" class="preset-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-300 font-semibold transition-colors">1995</button>
+              <button type="button" data-preset="01/01/2000" class="preset-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-300 font-semibold transition-colors">2000</button>
+              <button type="button" data-preset="20/05/2005" class="preset-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-300 font-semibold transition-colors">2005</button>
+              <button type="button" data-preset="10/10/2010" class="preset-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-300 font-semibold transition-colors">2010</button>
+            </div>
+            <button id="shareCardBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-bold hover:bg-emerald-100 dark:hover:bg-emerald-500/25 transition-colors flex items-center gap-1.5">
+              <span>📲</span>
+              <span id="shareBtnText">Story Card (9:16)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  document.getElementById("months").textContent=(years*12+months).toLocaleString();
-  document.getElementById("weeks").textContent=Math.floor(totalDays/7).toLocaleString();
-  document.getElementById("days").textContent=totalDays.toLocaleString();
-  document.getElementById("hours").textContent=totalHours.toLocaleString();
-  document.getElementById("minutes").textContent=totalMinutes.toLocaleString();
-  document.getElementById("seconds").textContent=totalSeconds.toLocaleString();
+    <!-- ========================================================= -->
+    <!-- TAB 1: OVERVIEW (BALANCED 12-COL BENTO GRID DASHBOARD)    -->
+    <!-- ========================================================= -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-  updateBirthday(now);
-}
+        <!-- ROW 1A (5 cols): Your Exact Age Right Now -->
+        <div id="card-exact-age" class="bento-card lg:col-span-5 rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-indigo-700 text-white p-6 shadow-lg shadow-indigo-500/20 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-lg">Your Exact Age Right Now</h2>
+              <p id="selectedDobLabel" class="text-xs text-indigo-100/90 mt-0.5">Born on --</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-share-target="card-exact-age" data-share-title="my-exact-age" title="Share this card as Image" class="no-capture card-share-btn px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
 
-function updateBirthday(now){
-  let next=new Date(now.getFullYear(),dobDate.getMonth(),dobDate.getDate(),0,0,0);
-  if(next<new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,0,0))
-    next=new Date(now.getFullYear()+1,dobDate.getMonth(),dobDate.getDate(),0,0,0);
-  const days=Math.ceil((next-now)/86400000);
-  document.getElementById("birthdayCountdown").textContent=days===0?"🎉 Today!":plural(days,"day")+" to go";
-  document.getElementById("birthdayDate").textContent=next.toLocaleDateString("en-US",{day:"numeric",month:"long",year:"numeric"});
-}
-</script>
+          <div class="grid grid-cols-3 gap-3 mt-5 text-center tabular-nums">
+            <div class="rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 p-4">
+              <div id="liveYears" class="font-display font-extrabold text-3xl sm:text-4xl">00</div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-indigo-100 mt-1">Years</div>
+            </div>
+            <div class="rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 p-4">
+              <div id="liveMonths" class="font-display font-extrabold text-3xl sm:text-4xl">00</div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-indigo-100 mt-1">Months</div>
+            </div>
+            <div class="rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 p-4">
+              <div id="liveDays" class="font-display font-extrabold text-3xl sm:text-4xl">00</div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-indigo-100 mt-1">Days</div>
+            </div>
+          </div>
+
+          <!-- Live Decimal Age Ticker -->
+          <div class="mt-4 rounded-2xl bg-black/20 border border-white/15 px-4 py-2.5 flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-100 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              Exact Decimal Age
+            </span>
+            <span id="liveDecimalAge" class="font-display font-bold text-sm sm:text-base tabular-nums text-emerald-300">0.00000000 yrs</span>
+          </div>
+        </div>
+
+        <!-- ROW 1B (7 cols): Your Generation & Era Card -->
+        <div id="card-generation" class="bento-card lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                <span>🧬</span> Your Generation &amp; Era
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Cultural cohort based on your birth year</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="genRangeBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-500/25">
+                1997 – 2012
+              </span>
+              <button type="button" data-share-target="card-generation" data-share-title="my-generation" title="Share this card as Image" class="no-capture card-share-btn px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                <span class="hidden sm:inline">Share</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-indigo-50 via-violet-50 to-emerald-50 dark:from-indigo-500/10 dark:via-violet-500/10 dark:to-emerald-500/10 border border-indigo-200/70 dark:border-indigo-500/25 p-5 flex items-center gap-4">
+            <div id="genIcon" class="w-14 h-14 rounded-2xl bg-white dark:bg-slate-900 border border-indigo-200/60 dark:border-indigo-500/30 flex items-center justify-center text-3xl shadow-sm shrink-0">
+              ⚡
+            </div>
+            <div>
+              <div id="genName" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Gen Z</div>
+              <p id="genTagline" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">--</p>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-3">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Birth Decade</div>
+              <div id="genDecade" class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">--</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-3">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Birth Century</div>
+              <div id="genCentury" class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">--</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-3">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Age This Year</div>
+              <div id="genTurningYear" class="font-display font-bold text-sm sm:text-base text-indigo-600 dark:text-indigo-400 mt-0.5">--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2A (7 cols): Total Time Lived Breakdown Card -->
+        <div id="card-time-lived" class="bento-card lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <div>
+              <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                <span>⏳</span> Total Time Lived Breakdown
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Your cumulative journey measured in every unit of time</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
+                Live
+              </span>
+              <button type="button" data-share-target="card-time-lived" data-share-title="total-time-lived" title="Share this card as Image" class="no-capture card-share-btn px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                <span class="hidden sm:inline">Share</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Years</span>
+                <span class="text-sm">🗓️</span>
+              </div>
+              <div id="totalLivedYears" class="font-display font-extrabold text-xl sm:text-2xl text-indigo-600 dark:text-indigo-400 tabular-nums mt-2">0</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Months</span>
+                <span class="text-sm">📆</span>
+              </div>
+              <div id="totalLivedMonths" class="font-display font-extrabold text-xl sm:text-2xl text-violet-600 dark:text-violet-400 tabular-nums mt-2">0</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Weeks</span>
+                <span class="text-sm">📅</span>
+              </div>
+              <div id="totalLivedWeeks" class="font-display font-extrabold text-xl sm:text-2xl text-sky-600 dark:text-sky-400 tabular-nums mt-2">0</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Days</span>
+                <span class="text-sm">☀️</span>
+              </div>
+              <div id="totalLivedDays" class="font-display font-extrabold text-xl sm:text-2xl text-emerald-600 dark:text-emerald-400 tabular-nums mt-2">0</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Hours</span>
+                <span class="text-sm">⏰</span>
+              </div>
+              <div id="totalLivedHours" class="font-display font-extrabold text-xl sm:text-2xl text-amber-600 dark:text-amber-400 tabular-nums mt-2">0</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Minutes</span>
+                <span class="text-sm">⏱️</span>
+              </div>
+              <div id="totalLivedMinutes" class="font-display font-extrabold text-xl sm:text-2xl text-orange-600 dark:text-orange-400 tabular-nums mt-2">0</div>
+            </div>
+
+            <!-- Live Total Seconds -->
+            <div class="col-span-2 sm:col-span-3 rounded-2xl bg-gradient-to-r from-indigo-50 via-violet-50 to-emerald-50 dark:from-indigo-500/10 dark:via-violet-500/10 dark:to-emerald-500/10 border border-indigo-200/70 dark:border-indigo-500/25 p-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/60 dark:border-indigo-500/30 flex items-center justify-center text-base shadow-sm">⚡</span>
+                <div>
+                  <div class="text-xs font-bold text-slate-800 dark:text-slate-200">Total Seconds Lived</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">Counting up live every second</div>
+                </div>
+              </div>
+              <div id="totalLivedSeconds" class="font-display font-extrabold text-2xl sm:text-3xl text-indigo-700 dark:text-indigo-300 tabular-nums tracking-tight">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2B (5 cols): Next Birthday Countdown Card -->
+        <div id="card-next-bday" class="bento-card lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                <span>🎂</span> Next Birthday
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button id="remindBdayBtn" type="button" title="Add Next Birthday to Calendar (.ics)" class="no-capture px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-semibold transition-colors">
+                  + Remind
+                </button>
+                <button type="button" data-share-target="card-next-bday" data-share-title="next-birthday" title="Share this card as Image" class="no-capture card-share-btn px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1 transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                  <span class="hidden sm:inline">Share</span>
+                </button>
+              </div>
+            </div>
+            <div id="nextBdayDay" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">--</div>
+            <p id="nextBdayTurning" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Turning -- years old</p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2.5 my-6 text-center tabular-nums">
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 py-3">
+              <div id="bdayDays" class="font-display font-bold text-xl text-slate-900 dark:text-white">00</div>
+              <div class="text-[10px] uppercase text-slate-500 dark:text-slate-400 mt-0.5">Days</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 py-3">
+              <div id="bdayHours" class="font-display font-bold text-xl text-slate-900 dark:text-white">00</div>
+              <div class="text-[10px] uppercase text-slate-500 dark:text-slate-400 mt-0.5">Hrs</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 py-3">
+              <div id="bdayMins" class="font-display font-bold text-xl text-slate-900 dark:text-white">00</div>
+              <div class="text-[10px] uppercase text-slate-500 dark:text-slate-400 mt-0.5">Min</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 py-3">
+              <div id="bdaySecs" class="font-display font-bold text-xl text-emerald-600 dark:text-emerald-400">00</div>
+              <div class="text-[10px] uppercase text-slate-500 dark:text-slate-400 mt-0.5">Sec</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">
+              <span>Current age year progress</span>
+              <span id="yearProgressPct" class="tabular-nums font-bold text-emerald-600 dark:text-emerald-400">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div id="yearProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3A (6 cols): Day You Were Born (Nostalgia + Vedic Rashi) -->
+        <div id="card-born-day" class="bento-card lg:col-span-6 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <div>
+              <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                <span>✨</span> Day You Were Born
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Your cosmic, Vedic &amp; calendar nostalgia</p>
+            </div>
+            <button type="button" data-share-target="card-born-day" data-share-title="born-day-vedic" title="Share this card as Image" class="no-capture card-share-btn px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+              <span class="hidden sm:inline">Share</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 p-3.5">
+              <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Weekday</div>
+              <div id="bornWeekday" class="font-display font-bold text-base sm:text-lg text-indigo-600 dark:text-indigo-400 mt-1">--</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 p-3.5">
+              <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Western Zodiac</div>
+              <div id="bornZodiac" class="font-display font-bold text-base sm:text-lg text-violet-600 dark:text-violet-400 mt-1">--</div>
+            </div>
+
+            <!-- Indian Vedic Rashi (Surya Rashi) Card -->
+            <div class="col-span-2 rounded-2xl bg-gradient-to-br from-amber-50/90 to-orange-50/70 dark:from-amber-500/10 dark:to-orange-500/10 border border-amber-200/80 dark:border-amber-500/25 p-3.5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Indian Vedic Rashi</span>
+                    <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-amber-200/70 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">Surya Rashi</span>
+                  </div>
+                  <div id="bornVedicName" class="font-display font-extrabold text-base sm:text-lg text-slate-900 dark:text-white mt-0.5">--</div>
+                </div>
+                <div id="bornVedicSymbol" class="w-9 h-9 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/80 dark:border-amber-500/30 flex items-center justify-center text-lg shadow-sm">ॐ</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
+                <span class="px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border border-amber-200/60 dark:border-slate-700">
+                  Graha: <strong id="bornVedicGraha" class="text-amber-700 dark:text-amber-400">--</strong>
+                </span>
+                <span class="px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border border-amber-200/60 dark:border-slate-700">
+                  Tatva: <strong id="bornVedicTatva" class="text-orange-700 dark:text-orange-400">--</strong>
+                </span>
+              </div>
+              <div class="rounded-xl bg-white/85 dark:bg-slate-900/75 border border-amber-200/70 dark:border-amber-500/20 px-3 py-2">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Lucky Naming Letters (Naam Akshar)</div>
+                <div id="bornVedicLetters" class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white mt-0.5">--</div>
+              </div>
+              <p id="bornVedicTrait" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">--</p>
+              <p class="text-[10px] text-amber-800/75 dark:text-amber-300/70 italic">
+                *Approximate date-based Surya Rashi. Exact Chandra Rashi depends on birth time &amp; place.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 p-3.5">
+              <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Birthstone</div>
+              <div id="bornStone" class="font-display font-bold text-base text-slate-900 dark:text-white mt-1">--</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 p-3.5">
+              <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Chinese Zodiac</div>
+              <div id="bornChinese" class="font-display font-bold text-base text-slate-900 dark:text-white mt-1">--</div>
+            </div>
+            <div class="col-span-2 rounded-2xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 p-3.5 flex items-center justify-between">
+              <span class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">Total Leap Years Lived Through</span>
+              <span id="bornLeaps" class="font-display font-extrabold text-xl text-indigo-600 dark:text-indigo-400 tabular-nums">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3B (6 cols): India Eligibility & Key Legal Ages -->
+        <div id="card-india-eligibility" class="bento-card lg:col-span-6 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                <span>🇮🇳</span> India Eligibility &amp; Legal Milestones
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Instant status for key civic, legal &amp; career ages in India</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="indiaEligibilitySummary" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/25 tabular-nums whitespace-nowrap">
+                0 / 6
+              </span>
+              <button type="button" data-share-target="card-india-eligibility" data-share-title="india-eligibility" title="Share this card as Image" class="no-capture card-share-btn px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                <span class="hidden sm:inline">Share</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="indiaEligibilityGrid" class="space-y-2.5">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+            *General age thresholds under Indian law; specific exams or state rules may have additional criteria.
+          </p>
+        </div>
+
+        <!-- ROW 4 (12 cols): Full-Width Individual Stage-Wise Age Milestone Bars -->
+        <div id="card-stage-bars" class="bento-card lg:col-span-12 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <h2 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white flex items-center gap-2">
+                <span>🛤️</span> Your Life Stage Progress Bars
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Individual progress bar for every major age milestone from 5 to 100.</p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-auto">
+              <span id="journeyCurrentBadge" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-xs font-bold tabular-nums">
+                0.0% of Century
+              </span>
+              <button type="button" data-share-target="card-stage-bars" data-share-title="life-stage-progress" title="Share this card as Image" class="no-capture card-share-btn px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="stageBarsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: COMPACT LIFE GRID (YOUR LIFE IN YEARS)             -->
+    <!-- ========================================================= -->
+    <div id="tab-lifegrid" class="tab-panel hidden">
+      <section id="card-life-grid" class="rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 id="lifeGridTitle" class="font-display font-bold text-xl text-slate-900 dark:text-white">Your Life in Years (70-Year Map)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Compact year-by-year map. Each tile represents 1 full year of your life.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+            <!-- Life Limit Selector (70, 80, 90, 100) -->
+            <div class="no-capture flex items-center gap-1 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 px-2">Limit:</span>
+              <button type="button" data-limit="70" class="life-limit-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm font-bold transition-all">70</button>
+              <button type="button" data-limit="80" class="life-limit-btn px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">80</button>
+              <button type="button" data-limit="90" class="life-limit-btn px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">90</button>
+              <button type="button" data-limit="100" class="life-limit-btn px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">100</button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-indigo-500"></span>
+              <span class="text-slate-600 dark:text-slate-300">Lived</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 ring-2 ring-emerald-400/50"></span>
+              <span class="text-slate-600 dark:text-slate-300">Current</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-800"></span>
+              <span class="text-slate-600 dark:text-slate-300">Remaining</span>
+            </div>
+            <button type="button" data-share-target="card-life-grid" data-share-title="life-in-years-grid" title="Share this card as Image" class="no-capture card-share-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+              <span>Share</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Stats Bar -->
+        <div class="grid grid-cols-3 gap-3 mb-4">
+          <div class="rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 p-3.5 sm:p-4">
+            <div class="text-[11px] sm:text-xs font-medium text-indigo-600 dark:text-indigo-300">Years Lived</div>
+            <div id="yearsLivedVal" class="font-display font-extrabold text-xl sm:text-2xl text-indigo-700 dark:text-indigo-400 tabular-nums">0</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4">
+            <div id="yearsLeftLabel" class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">Years Left (to 70)</div>
+            <div id="yearsLeftVal" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white tabular-nums">0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 p-3.5 sm:p-4">
+            <div id="yearsPctLabel" class="text-[11px] sm:text-xs font-medium text-emerald-600 dark:text-emerald-300">Of 70 Years</div>
+            <div id="yearsPctVal" class="font-display font-extrabold text-xl sm:text-2xl text-emerald-600 dark:text-emerald-400 tabular-nums">0%</div>
+          </div>
+        </div>
+
+        <!-- Live Hover / Tap Year Inspector -->
+        <div class="mb-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-semibold text-slate-600 dark:text-slate-300">👆 Hover or tap any year tile for calendar &amp; phase context</span>
+          <span id="yearInspectorBadge" class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-bold tabular-nums">--</span>
+        </div>
+
+        <!-- Compact Year Grid -->
+        <div id="lifeYearsGrid" class="year-grid-container"></div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: MILESTONES (LIFE STATS & SPACE AGE)                -->
+    <!-- ========================================================= -->
+    <div id="tab-milestones" class="tab-panel hidden space-y-5">
+      <!-- Relatable Life Stats -->
+      <section id="card-bio-stats" class="rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Relatable Life Stats</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Estimated biological &amp; time milestones since the day you were born</p>
+          </div>
+          <button type="button" data-share-target="card-bio-stats" data-share-title="biological-life-stats" title="Share this card as Image" class="no-capture card-share-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            <span>Share</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bento-card rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-5">
+            <div class="text-2xl mb-2">💓</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Est. Heartbeats (~72/min)</div>
+            <div id="statHeartbeats" class="font-display font-extrabold text-xl sm:text-2xl text-rose-500 tabular-nums mt-1">0</div>
+          </div>
+          <div class="bento-card rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-5">
+            <div class="text-2xl mb-2">🌬️</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Est. Breaths (~16/min)</div>
+            <div id="statBreaths" class="font-display font-extrabold text-xl sm:text-2xl text-sky-500 tabular-nums mt-1">0</div>
+          </div>
+          <div class="bento-card rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-5">
+            <div class="text-2xl mb-2">😴</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Hours Slept (~1/3 life)</div>
+            <div id="statSleep" class="font-display font-extrabold text-xl sm:text-2xl text-violet-500 tabular-nums mt-1">0</div>
+          </div>
+          <div class="bento-card rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-5">
+            <div class="text-2xl mb-2">📅</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Days Lived</div>
+            <div id="statDays" class="font-display font-extrabold text-xl sm:text-2xl text-emerald-500 tabular-nums mt-1">0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upcoming Numeric Milestones -->
+      <section id="card-iconic-milestones" class="rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6">
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Iconic Life Milestones</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Save these quirky dates in your calendar</p>
+          </div>
+          <button type="button" data-share-target="card-iconic-milestones" data-share-title="iconic-milestones" title="Share this card as Image" class="no-capture card-share-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            <span>Share</span>
+          </button>
+        </div>
+        <div id="milestonesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Your Age in Space -->
+      <section id="card-space-age" class="rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6">
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Your Age in Space 🚀</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">How many orbits you've completed around the Sun (or Earth for Moon)</p>
+          </div>
+          <button type="button" data-share-target="card-space-age" data-share-title="space-age" title="Share this card as Image" class="no-capture card-share-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            <span>Share</span>
+          </button>
+        </div>
+        <div id="spaceAgeGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: COMPARE TWO AGES                                   -->
+    <!-- ========================================================= -->
+    <div id="tab-compare" class="tab-panel hidden">
+      <section class="rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Compare Two Ages</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Compare your DOB with a friend, partner, sibling, or celebrity twin.</p>
+          </div>
+          <button id="swapCompareBtn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5">
+            <span>⇄</span> Swap Dates
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="compareDobA" class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Person A (You)</label>
+              <span id="compareAgeA" class="text-xs font-bold text-slate-600 dark:text-slate-300 tabular-nums">-- yrs</span>
+            </div>
+            <input type="date" id="compareDobA" class="w-full h-12 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="compareDobB" class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Person B (Friend / Partner)</label>
+              <span id="compareAgeB" class="text-xs font-bold text-slate-600 dark:text-slate-300 tabular-nums">-- yrs</span>
+            </div>
+            <input type="date" id="compareDobB" class="w-full h-12 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          </div>
+        </div>
+
+        <div class="flex justify-center mb-6">
+          <button id="compareBtn" type="button" class="px-8 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-[0.98] transition-all">
+            Compare Ages Now
+          </button>
+        </div>
+
+        <!-- Compare Result Box (Shareable) -->
+        <div id="card-compare-result" class="relative rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-500/10 dark:to-violet-500/10 border border-indigo-200/70 dark:border-indigo-500/20 p-6 text-center space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Exact Age Difference</span>
+            <button type="button" data-share-target="card-compare-result" data-share-title="age-comparison" title="Share this comparison as Image" class="no-capture card-share-btn px-2.5 py-1.5 rounded-xl bg-white/90 dark:bg-slate-900 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 border border-indigo-200/60 dark:border-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+              <span>Share</span>
+            </button>
+          </div>
+          <div id="compareDiffMain" class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums">--</div>
+          <div class="flex flex-wrap items-center justify-center gap-3 text-sm">
+            <span id="compareOlderBadge" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-200 shadow-sm">--</span>
+            <span id="compareTotalDays" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-emerald-600 dark:text-emerald-400 shadow-sm tabular-nums">--</span>
+            <span id="compareTotalWeeks" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-indigo-600 dark:text-indigo-400 shadow-sm tabular-nums">--</span>
+          </div>
+          <p id="compareFunLine" class="text-sm font-medium text-slate-700 dark:text-slate-300 pt-3 border-t border-indigo-200/60 dark:border-indigo-500/20 max-w-xl mx-auto">
+            --
+          </p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+    --
+  </div>
+
+  <!-- Mobile App-Like Sticky Bottom Tab Bar -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#0b101d]/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 px-2 pb-safe">
+    <div class="grid grid-cols-4 h-16">
+      <button data-tab="overview" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-indigo-600 dark:text-indigo-400 font-semibold text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        Overview
+      </button>
+      <button data-tab="lifegrid" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        Life Grid
+      </button>
+      <button data-tab="milestones" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        Milestones
+      </button>
+      <button data-tab="compare" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        Compare
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hidden Vertical Story Card for html2canvas Download (9:16 Ratio) -->
+  <div class="fixed -left-[9999px] top-0 pointer-events-none">
+    <div id="shareCardCanvas" class="w-[540px] h-[960px] bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#090d16] text-white p-12 flex flex-col justify-between font-sans relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-80 h-80 bg-indigo-500/30 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-500/20 rounded-full blur-3xl"></div>
+
+      <div class="relative z-10 flex items-center justify-between">
+        <span class="font-display text-2xl font-extrabold tracking-tight text-indigo-300">knowyourage.in</span>
+        <span class="px-4 py-1.5 rounded-full bg-white/10 text-xs font-semibold tracking-wider uppercase">My Life Stats</span>
+      </div>
+
+      <div class="relative z-10 space-y-6 my-auto">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-indigo-300 font-semibold">I have been alive for</p>
+          <div id="cardAgeBig" class="font-display text-6xl font-extrabold mt-2 leading-tight">25 Years</div>
+          <p id="cardAgeSub" class="text-xl text-slate-300 mt-1">0 Months • 0 Days</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 pt-6 border-t border-white/15">
+          <div class="rounded-2xl bg-white/10 p-5 border border-white/10">
+            <div class="text-xs uppercase tracking-wider text-indigo-200">Est. Heartbeats</div>
+            <div id="cardHeartbeats" class="font-display text-2xl font-bold text-rose-300 mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-5 border border-white/10">
+            <div class="text-xs uppercase tracking-wider text-indigo-200">Total Days</div>
+            <div id="cardDays" class="font-display text-2xl font-bold text-emerald-300 mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-5 border border-white/10">
+            <div class="text-xs uppercase tracking-wider text-indigo-200">Next Birthday</div>
+            <div id="cardNextBday" class="font-display text-2xl font-bold text-amber-300 mt-1">In 0 Days</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-5 border border-white/10">
+            <div class="text-xs uppercase tracking-wider text-indigo-200">Born On</div>
+            <div id="cardBornDay" class="font-display text-2xl font-bold text-violet-300 mt-1">Monday</div>
+          </div>
+          <div class="col-span-2 rounded-2xl bg-amber-500/15 p-4 border border-amber-400/25 flex items-center justify-between">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-amber-200">Vedic Rashi (Surya)</div>
+              <div id="cardVedicRashi" class="font-display text-2xl font-bold text-amber-300 mt-0.5">--</div>
+            </div>
+            <div id="cardVedicMeta" class="text-right text-xs text-amber-100/80">--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 flex items-center justify-between border-t border-white/15 pt-6 text-sm text-slate-400">
+        <span>Check your live age &amp; life grid</span>
+        <span class="font-bold text-white">knowyourage.in</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // =========================================================================
+    // 1. STATE & CONSTANTS
+    // =========================================================================
+    let currentDob = new Date(2000, 0, 1, 0, 0, 0, 0);
+    let currentLifeLimit = 70;
+    let liveInterval = null;
+    let decimalInterval = null;
+    let toastTimer = null;
+
+    const MONTHS = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const BIRTHSTONES = [
+      'Garnet', 'Amethyst', 'Aquamarine', 'Diamond', 'Emerald', 'Pearl',
+      'Ruby', 'Peridot', 'Sapphire', 'Opal', 'Topaz', 'Turquoise'
+    ];
+    const CHINESE_ZODIAC = [
+      'Rat 🐀', 'Ox 🐂', 'Tiger 🐅', 'Rabbit 🐇', 'Dragon 🐉', 'Snake 🐍',
+      'Horse 🐎', 'Goat 🐐', 'Monkey 🐒', 'Rooster 🐓', 'Dog 🐕', 'Pig 🐖'
+    ];
+    const PLANETS = [
+      { name: 'Moon', emoji: '🌙', periodDays: 29.53, desc: 'Lunar cycles' },
+      { name: 'Mercury', emoji: '☿️', periodDays: 87.97, desc: 'Fastest planet' },
+      { name: 'Venus', emoji: '♀️', periodDays: 224.7, desc: 'Morning star' },
+      { name: 'Mars', emoji: '♂️', periodDays: 686.98, desc: 'Red planet' },
+      { name: 'Jupiter', emoji: '♃', periodDays: 4332.59, desc: 'Gas giant' },
+    ];
+
+    const VEDIC_RASHIS = [
+      { name: 'Makar', english: 'Capricorn', symbol: '♑', graha: 'Shani (Saturn)', tatva: 'Prithvi (Earth)', letters: 'Bho, Ja, Ji, Khi, Khu, Khe, Kho, Ga, Gi', trait: 'Disciplined, ambitious & quietly unstoppable.' },
+      { name: 'Kumbh', english: 'Aquarius', symbol: '♒', graha: 'Shani (Saturn)', tatva: 'Vayu (Air)', letters: 'Gu, Ge, Go, Sa, Si, Su, Se, So, Da', trait: 'Innovative, independent & ahead of their time.' },
+      { name: 'Meen', english: 'Pisces', symbol: '♓', graha: 'Guru (Jupiter)', tatva: 'Jal (Water)', letters: 'Di, Du, Tha, Jha, Na, De, Do, Cha, Chi', trait: 'Empathetic, imaginative & deeply intuitive.' },
+      { name: 'Mesh', english: 'Aries', symbol: '♈', graha: 'Mangal (Mars)', tatva: 'Agni (Fire)', letters: 'Chu, Che, Cho, La, Li, Lu, Le, Lo, A', trait: 'Bold, energetic & a natural trailblazer.' },
+      { name: 'Vrishabh', english: 'Taurus', symbol: '♉', graha: 'Shukra (Venus)', tatva: 'Prithvi (Earth)', letters: 'I, U, E, O, Va, Vi, Vu, Ve, Vo', trait: 'Loyal, calm & values comfort and stability.' },
+      { name: 'Mithun', english: 'Gemini', symbol: '♊', graha: 'Budh (Mercury)', tatva: 'Vayu (Air)', letters: 'Ka, Ki, Ku, Gha, Ng, Chha, Ke, Ko, Ha', trait: 'Curious, witty & quick to adapt anywhere.' },
+      { name: 'Kark', english: 'Cancer', symbol: '♋', graha: 'Chandra (Moon)', tatva: 'Jal (Water)', letters: 'Hi, Hu, He, Ho, Da, Di, Du, De, Do', trait: 'Caring, protective & emotionally intelligent.' },
+      { name: 'Singh', english: 'Leo', symbol: '♌', graha: 'Surya (Sun)', tatva: 'Agni (Fire)', letters: 'Ma, Mi, Mu, Me, Mo, Ta, Ti, Tu, Te', trait: 'Confident, generous & born to shine.' },
+      { name: 'Kanya', english: 'Virgo', symbol: '♍', graha: 'Budh (Mercury)', tatva: 'Prithvi (Earth)', letters: 'To, Pa, Pi, Pu, Sha, Na, Tha, Pe, Po', trait: 'Sharp, organized & notices every detail.' },
+      { name: 'Tula', english: 'Libra', symbol: '♎', graha: 'Shukra (Venus)', tatva: 'Vayu (Air)', letters: 'Ra, Ri, Ru, Re, Ro, Ta, Ti, Tu, Te', trait: 'Balanced, charming & seeks harmony in life.' },
+      { name: 'Vrishchik', english: 'Scorpio', symbol: '♏', graha: 'Mangal (Mars)', tatva: 'Jal (Water)', letters: 'To, Na, Ni, Nu, Ne, No, Ya, Yi, Yu', trait: 'Passionate, resilient & fiercely determined.' },
+      { name: 'Dhanu', english: 'Sagittarius', symbol: '♐', graha: 'Guru (Jupiter)', tatva: 'Agni (Fire)', letters: 'Ye, Yo, Bha, Bhi, Bhu, Dha, Pha, Dha, Bhe', trait: 'Optimistic, wise & loves new adventures.' },
+    ];
+
+    const INDIA_ELIGIBILITY = [
+      { age: 18, icon: '🗳️', title: 'Voting, Driving Licence & PAN', detail: 'Voter ID, LMV Driving Licence & legal adulthood' },
+      { age: 21, icon: '🏛️', title: 'UPSC / Civil Services & Marriage', detail: 'Minimum age for IAS/IPS/IFS & standard marriage age' },
+      { age: 25, icon: '📜', title: 'Lok Sabha & Vidhan Sabha', detail: 'Eligible to contest MP / MLA elections in India' },
+      { age: 30, icon: '⚖️', title: 'Rajya Sabha Member', detail: 'Eligible for Upper House of Parliament' },
+      { age: 35, icon: '🇮🇳', title: 'President / Governor of India', detail: 'Constitutional minimum age for highest offices' },
+      { age: 60, icon: '🌿', title: 'Senior Citizen Benefits', detail: 'Higher FD interest, tax slab perks & senior concessions' },
+    ];
+
+    const LIFE_MILESTONES = [
+      { age: 5, label: '5', icon: '🎒', title: 'Early Childhood', desc: 'School days begin, pure curiosity & first friendships.' },
+      { age: 10, label: '10', icon: '⭐', title: 'Double Digits!', desc: 'Officially a decade old — imagination runs wild.' },
+      { age: 18, label: '18+', icon: '🪪', title: 'Adulting & Voting Right', desc: 'Voting rights, driving licence & stepping into independence.' },
+      { age: 25, label: '25', icon: '🚀', title: 'Quarter Century', desc: 'Career momentum, big dreams & self-discovery era.' },
+      { age: 30, label: '30', icon: '💎', title: 'The Thirties', desc: 'Clarity, confidence & building lasting foundations.' },
+      { age: 35, label: '35', icon: '🌟', title: 'Prime Years', desc: 'Balancing wisdom, ambition & meaningful relationships.' },
+      { age: 40, label: '40', icon: '🔥', title: 'Fabulous Forty', desc: 'Peak perspective, experience & inner strength.' },
+      { age: 50, label: '50', icon: '🏆', title: 'Half Century', desc: 'Golden milestone — mentoring others & enjoying mastery.' },
+      { age: 60, label: '60', icon: '🌿', title: 'Senior Citizen & Golden Years', desc: 'Senior benefits, freedom & savoring life at your pace.' },
+      { age: 75, label: '75', icon: '👑', title: 'Platinum Jubilee', desc: 'A living library of stories, wisdom & family legacy.' },
+      { age: 90, label: '90', icon: '🕊️', title: 'Nonagenarian', desc: 'Witnessing nearly a full century of human history.' },
+      { age: 100, label: '100', icon: '💯', title: 'Century Club!', desc: 'A legendary 100-year journey around the Sun!' },
+    ];
+
+    // =========================================================================
+    // 2. HELPER FUNCTIONS
+    // =========================================================================
+    const pad = (n, len = 2) => String(n).padStart(len, '0');
+    const formatNum = (n) => Math.floor(n).toLocaleString('en-IN');
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function parseLocalDate(dateStr, timeStr = '00:00') {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const [hh, mm] = (timeStr || '00:00').split(':').map(Number);
+      return new Date(y, m - 1, d, hh || 0, mm || 0, 0, 0);
+    }
+
+    // Parse DD/MM/YYYY strict validation
+    function parseDMY(dmyStr, timeStr = '00:00') {
+      const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dmyStr.trim());
+      if (!match) return null;
+      const d = Number(match[1]);
+      const m = Number(match[2]);
+      const y = Number(match[3]);
+      if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+      const [hh, mm] = (timeStr || '00:00').split(':').map(Number);
+      const dt = new Date(y, m - 1, d, hh || 0, mm || 0, 0, 0);
+      if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+      return dt;
+    }
+
+    function toInputDateString(date) {
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    }
+
+    function toDMYString(date) {
+      return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
+    }
+
+    function formatDisplayDate(date) {
+      return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+    }
+
+    function isLeapYear(year) {
+      return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    }
+
+    function countLeapYearsBetween(startYear, endYear) {
+      let count = 0;
+      for (let y = startYear; y <= endYear; y++) {
+        if (isLeapYear(y)) count++;
+      }
+      return count;
+    }
+
+    function getWesternZodiac(day, month) {
+      const zodiacs = [
+        { sign: 'Capricorn ♑', d: 19 },
+        { sign: 'Aquarius ♒', d: 18 },
+        { sign: 'Pisces ♓', d: 20 },
+        { sign: 'Aries ♈', d: 19 },
+        { sign: 'Taurus ♉', d: 20 },
+        { sign: 'Gemini ♊', d: 20 },
+        { sign: 'Cancer ♋', d: 22 },
+        { sign: 'Leo ♌', d: 22 },
+        { sign: 'Virgo ♍', d: 22 },
+        { sign: 'Libra ♎', d: 22 },
+        { sign: 'Scorpio ♏', d: 21 },
+        { sign: 'Sagittarius ♐', d: 21 },
+      ];
+      if (day <= zodiacs[month].d) return zodiacs[month].sign;
+      return zodiacs[(month + 1) % 12].sign;
+    }
+
+    function getVedicRashi(day, month) {
+      const sankrantiDays = [14, 13, 14, 14, 15, 15, 16, 17, 17, 17, 16, 16];
+      if (day >= sankrantiDays[month]) return VEDIC_RASHIS[month];
+      return VEDIC_RASHIS[(month + 11) % 12];
+    }
+
+    function getGenerationInfo(year) {
+      if (year >= 2013) return { name: 'Gen Alpha', range: '2013 – Present', icon: '🤖', tagline: 'Born into AI, smart devices, and a hyper-connected digital world.' };
+      if (year >= 1997) return { name: 'Gen Z', range: '1997 – 2012', icon: '⚡', tagline: 'Digital natives shaping memes, creators, and modern internet culture.' };
+      if (year >= 1981) return { name: 'Millennial', range: '1981 – 1996', icon: '📱', tagline: 'Grew up with dial-up, watched smartphones arrive, and built today’s tech.' };
+      if (year >= 1965) return { name: 'Gen X', range: '1965 – 1980', icon: '🎧', tagline: 'Independent, resourceful bridge between analog childhood and digital life.' };
+      if (year >= 1946) return { name: 'Baby Boomer', range: '1946 – 1964', icon: '📺', tagline: 'Experienced rapid global growth, television, and iconic cultural shifts.' };
+      return { name: 'Silent Generation', range: 'Before 1946', icon: '🏛️', tagline: 'Resilient, hardworking generation that helped rebuild the modern world.' };
+    }
+
+    function getExactDiff(start, end) {
+      let years = end.getFullYear() - start.getFullYear();
+      let months = end.getMonth() - start.getMonth();
+      let days = end.getDate() - start.getDate();
+
+      if (days < 0) {
+        months--;
+        const prevMonth = new Date(end.getFullYear(), end.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+      return { years, months, days };
+    }
+
+    function getYearPhaseLabel(ageNum) {
+      if (ageNum <= 5) return 'Early Childhood';
+      if (ageNum <= 12) return 'Childhood';
+      if (ageNum <= 19) return 'Teen Years';
+      if (ageNum <= 29) return 'Twenties (Youth)';
+      if (ageNum <= 39) return 'Thirties (Prime)';
+      if (ageNum <= 49) return 'Forties (Mastery)';
+      if (ageNum <= 59) return 'Fifties (Wisdom)';
+      return 'Golden Years';
+    }
+
+    // =========================================================================
+    // 3. SHARE ANY WINDOW / CARD AS PNG IMAGE
+    // =========================================================================
+    async function shareCardAsImage(elementId, slug) {
+      const target = document.getElementById(elementId);
+      if (!target) return;
+
+      showToast('Generating card image...');
+      const isDark = document.documentElement.classList.contains('dark');
+      try {
+        const canvas = await html2canvas(target, {
+          scale: 2,
+          backgroundColor: isDark ? '#090d16' : '#f8fafc',
+          useCORS: true,
+          ignoreElements: (el) => el.classList && el.classList.contains('no-capture'),
+        });
+
+        canvas.toBlob(async (blob) => {
+          if (!blob) return;
+          const fileName = `knowyourage-${slug}.png`;
+          const file = new File([blob], fileName, { type: 'image/png' });
+
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                title: 'knowyourage.in — My Life Stats',
+                text: 'Check out my exact age & life stats on knowyourage.in!',
+                files: [file],
+              });
+              showToast('Shared successfully!');
+              return;
+            } catch (shareErr) {
+              if (shareErr.name === 'AbortError') return;
+            }
+          }
+
+          // Fallback: Download PNG
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.download = fileName;
+          link.href = url;
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Image downloaded! Ready to share.');
+        }, 'image/png');
+      } catch (err) {
+        console.error('Image capture failed:', err);
+        showToast('Could not generate image.');
+      }
+    }
+
+    // =========================================================================
+    // 4. CORE RENDERERS
+    // =========================================================================
+    function renderIndiaEligibility(dob, now) {
+      let unlockedCount = 0;
+      const html = INDIA_ELIGIBILITY.map(item => {
+        const targetDate = new Date(dob.getFullYear() + item.age, dob.getMonth(), dob.getDate());
+        const eligible = now >= targetDate;
+        if (eligible) unlockedCount++;
+
+        let statusBadge = '';
+        if (eligible) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 whitespace-nowrap">Eligible ✓</span>`;
+        } else {
+          const diff = getExactDiff(now, targetDate);
+          const waitText = diff.years > 0 ? `In ${diff.years}y ${diff.months}m` : `In ${diff.months}m ${diff.days}d`;
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 whitespace-nowrap tabular-nums">${waitText}</span>`;
+        }
+
+        return `
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border ${eligible ? 'border-emerald-200/80 dark:border-emerald-500/25' : 'border-slate-200/80 dark:border-slate-800'} px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center text-base shrink-0">${item.icon}</span>
+              <div class="min-w-0">
+                <div class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">
+                  <span class="text-indigo-600 dark:text-indigo-400 mr-1">${item.age}+</span> ${item.title}
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${item.detail}</div>
+              </div>
+            </div>
+            ${statusBadge}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('indiaEligibilityGrid').innerHTML = html;
+      document.getElementById('indiaEligibilitySummary').textContent = `${unlockedCount} / ${INDIA_ELIGIBILITY.length}`;
+    }
+
+    function renderLifeJourneyBar(dob, now, ageYearsFloat) {
+      const clampedPct = Math.min(100, Math.max(0, ageYearsFloat));
+      document.getElementById('journeyCurrentBadge').textContent = `${clampedPct.toFixed(1)}% of Century`;
+
+      const container = document.getElementById('stageBarsGrid');
+      let prevAge = 0;
+
+      container.innerHTML = LIFE_MILESTONES.map(m => {
+        const targetDate = new Date(dob.getFullYear() + m.age, dob.getMonth(), dob.getDate());
+        const isDone = ageYearsFloat >= m.age;
+        const isInProgress = !isDone && ageYearsFloat >= prevAge;
+
+        let stagePct = 0;
+        if (isDone) stagePct = 100;
+        else if (isInProgress) stagePct = Math.min(100, Math.max(0, ((ageYearsFloat - prevAge) / (m.age - prevAge)) * 100));
+
+        let badgeHtml = '';
+        let barClass = 'bg-slate-300 dark:bg-slate-700';
+        let cardBorder = 'border-slate-200/80 dark:border-slate-800';
+        let subText = '';
+
+        if (isDone) {
+          badgeHtml = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400">Completed ✓</span>';
+          barClass = 'bg-gradient-to-r from-emerald-500 to-teal-400';
+          cardBorder = 'border-emerald-200/70 dark:border-emerald-500/25';
+          const diff = getExactDiff(targetDate, now);
+          subText = (diff.years === 0 && diff.months === 0) ? 'Reached recently' : `Passed ${diff.years}y ${diff.months}m ago`;
+        } else if (isInProgress) {
+          badgeHtml = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300">${stagePct.toFixed(0)}% Done</span>`;
+          barClass = 'bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-400';
+          cardBorder = 'border-indigo-300 dark:border-indigo-500/50 ring-1 ring-indigo-500/20';
+          const diff = getExactDiff(now, targetDate);
+          subText = `Current stage • In ${diff.years}y ${diff.months}m`;
+        } else {
+          badgeHtml = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Upcoming</span>';
+          const diff = getExactDiff(now, targetDate);
+          subText = `In ${diff.years}y ${diff.months}m`;
+        }
+
+        const currentPrev = prevAge;
+        prevAge = m.age;
+
+        return `
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border ${cardBorder} p-4 flex flex-col justify-between gap-2.5 transition-all">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center text-base shadow-sm shrink-0">${m.icon}</span>
+                <div>
+                  <div class="font-display font-bold text-sm text-slate-900 dark:text-white leading-tight">Age ${m.label} <span class="text-xs font-medium text-slate-500 dark:text-slate-400">• ${m.title}</span></div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${subText}</div>
+                </div>
+              </div>
+              <div class="shrink-0">${badgeHtml}</div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-700 ${barClass}" style="width: ${stagePct.toFixed(1)}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-medium text-slate-400 tabular-nums">
+                <span>${currentPrev} yrs</span>
+                <span>${m.age} yrs</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCompactYearGrid(dob, ageYears, lifeLimit = currentLifeLimit) {
+      const totalYearsGrid = lifeLimit;
+      const yearsLived = Math.min(totalYearsGrid, Math.max(0, ageYears));
+      const yearsLeft = Math.max(0, totalYearsGrid - yearsLived);
+      const yearsPct = ((yearsLived / totalYearsGrid) * 100).toFixed(1);
+
+      document.getElementById('lifeGridTitle').textContent = `Your Life in Years (${totalYearsGrid}-Year Map)`;
+      document.getElementById('yearsLeftLabel').textContent = `Years Left (to ${totalYearsGrid})`;
+      document.getElementById('yearsPctLabel').textContent = `Of ${totalYearsGrid} Years`;
+      document.getElementById('yearsLivedVal').textContent = formatNum(yearsLived);
+      document.getElementById('yearsLeftVal').textContent = formatNum(yearsLeft);
+      document.getElementById('yearsPctVal').textContent = `${yearsPct}%`;
+
+      const milestoneMap = {};
+      LIFE_MILESTONES.forEach(m => { milestoneMap[m.age] = m; });
+
+      const container = document.getElementById('lifeYearsGrid');
+      const frag = document.createDocumentFragment();
+      const birthYear = dob.getFullYear();
+
+      for (let yr = 1; yr <= totalYearsGrid; yr++) {
+        const calYear = birthYear + yr;
+        const isCurrent = yr === yearsLived + 1 && yearsLived < totalYearsGrid;
+        const isLived = yr <= yearsLived;
+        const ms = milestoneMap[yr];
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+
+        let styleCls = 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/80';
+        if (isCurrent) {
+          styleCls = 'bg-emerald-500 text-white border border-emerald-400 ring-2 ring-emerald-400/50 shadow-md shadow-emerald-500/25';
+        } else if (isLived) {
+          styleCls = 'bg-indigo-600 dark:bg-indigo-500 text-white border border-indigo-500 dark:border-indigo-400/40';
+        }
+
+        cell.className = `year-cell p-2 flex flex-col items-center justify-center text-center relative ${styleCls}`;
+        cell.dataset.age = yr;
+        cell.dataset.calYear = calYear;
+        cell.dataset.status = isCurrent ? 'Current Year' : (isLived ? 'Lived' : 'Future');
+        cell.dataset.phase = getYearPhaseLabel(yr);
+        cell.dataset.milestone = ms ? ms.title : '';
+
+        cell.innerHTML = `
+          <span class="font-display font-extrabold text-xs sm:text-sm leading-none tabular-nums">${yr}</span>
+          <span class="text-[9px] sm:text-[10px] opacity-80 mt-0.5 tabular-nums">${calYear}</span>
+          ${ms ? `<span class="absolute -top-1 -right-1 text-[10px]" title="${ms.title}">${ms.icon}</span>` : ''}
+        `;
+
+        frag.appendChild(cell);
+      }
+
+      container.innerHTML = '';
+      container.appendChild(frag);
+      const displayAge = Math.min(totalYearsGrid, yearsLived + 1);
+      document.getElementById('yearInspectorBadge').textContent =
+        `Current: Age ${displayAge} (${birthYear + displayAge}) • ${getYearPhaseLabel(displayAge)}`;
+    }
+
+    function updateDecimalCounter() {
+      const now = new Date();
+      if (currentDob > now) return;
+      const ms = now - currentDob;
+      const decimalYears = ms / (365.2425 * 86400000);
+      document.getElementById('liveDecimalAge').textContent = `${decimalYears.toFixed(8)} yrs`;
+    }
+
+    function updateLiveCounter() {
+      const now = new Date();
+      if (currentDob > now) return;
+
+      const diff = getExactDiff(currentDob, now);
+      document.getElementById('liveYears').textContent = pad(diff.years);
+      document.getElementById('liveMonths').textContent = pad(diff.months);
+      document.getElementById('liveDays').textContent = pad(diff.days);
+
+      // Next Birthday Countdown
+      let nextBday = new Date(now.getFullYear(), currentDob.getMonth(), currentDob.getDate());
+      let lastBday = new Date(now.getFullYear() - 1, currentDob.getMonth(), currentDob.getDate());
+      if (now >= nextBday) {
+        lastBday = new Date(now.getFullYear(), currentDob.getMonth(), currentDob.getDate());
+        nextBday = new Date(now.getFullYear() + 1, currentDob.getMonth(), currentDob.getDate());
+      }
+
+      const msLeft = nextBday - now;
+      const bDays = Math.floor(msLeft / (1000 * 60 * 60 * 24));
+      const bHours = Math.floor((msLeft / (1000 * 60 * 60)) % 24);
+      const bMins = Math.floor((msLeft / (1000 * 60)) % 60);
+      const bSecs = Math.floor((msLeft / 1000) % 60);
+
+      document.getElementById('bdayDays').textContent = pad(bDays);
+      document.getElementById('bdayHours').textContent = pad(bHours);
+      document.getElementById('bdayMins').textContent = pad(bMins);
+      document.getElementById('bdaySecs').textContent = pad(bSecs);
+
+      const totalYearMs = nextBday - lastBday;
+      const pct = Math.min(100, Math.max(0, ((now - lastBday) / totalYearMs) * 100));
+      document.getElementById('yearProgressPct').textContent = `${pct.toFixed(1)}%`;
+      document.getElementById('yearProgressBar').style.width = `${pct}%`;
+
+      // Live Total Time Lived Breakdown
+      const totalMs = now - currentDob;
+      const totalSeconds = totalMs / 1000;
+      const totalMinutes = totalSeconds / 60;
+      const totalHours = totalMinutes / 60;
+      const totalDays = totalHours / 24;
+      const totalWeeks = totalDays / 7;
+      const totalMonths = (diff.years * 12) + diff.months;
+
+      document.getElementById('totalLivedYears').textContent = formatNum(diff.years);
+      document.getElementById('totalLivedMonths').textContent = formatNum(totalMonths);
+      document.getElementById('totalLivedWeeks').textContent = formatNum(totalWeeks);
+      document.getElementById('totalLivedDays').textContent = formatNum(totalDays);
+      document.getElementById('totalLivedHours').textContent = formatNum(totalHours);
+      document.getElementById('totalLivedMinutes').textContent = formatNum(totalMinutes);
+      document.getElementById('totalLivedSeconds').textContent = formatNum(totalSeconds);
+
+      document.getElementById('statHeartbeats').textContent = formatNum(totalMinutes * 72);
+      document.getElementById('statBreaths').textContent = formatNum(totalMinutes * 16);
+    }
+
+    function renderAllDashboard(dob) {
+      currentDob = dob;
+      const now = new Date();
+      const totalDays = (now - dob) / (1000 * 60 * 60 * 24);
+      const ageDiff = getExactDiff(dob, now);
+      const ageYearsFloat = totalDays / 365.2425;
+
+      // Sync both inputs
+      document.getElementById('dobInput').value = toInputDateString(dob);
+      document.getElementById('dobTextInput').value = toDMYString(dob);
+
+      // Save to localStorage & update URL query cleanly
+      try {
+        localStorage.setItem('kya_last_dob', toInputDateString(dob));
+        const url = new URL(window.location.href);
+        url.searchParams.set('dob', toInputDateString(dob));
+        window.history.replaceState({}, '', url);
+      } catch (e) {}
+
+      // Label
+      const timeStr = document.getElementById('tobInput').value;
+      const hasCustomTime = timeStr && timeStr !== '00:00';
+      document.getElementById('selectedDobLabel').textContent = `Born on ${formatDisplayDate(dob)}${hasCustomTime ? ` at ${timeStr}` : ''}`;
+
+      // Next Birthday info
+      let nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+      if (now >= nextBday) nextBday = new Date(now.getFullYear() + 1, dob.getMonth(), dob.getDate());
+      document.getElementById('nextBdayDay').textContent = `${WEEKDAYS[nextBday.getDay()]}, ${nextBday.getDate()} ${MONTHS[nextBday.getMonth()].slice(0, 3)}`;
+      document.getElementById('nextBdayTurning').textContent = `Turning ${nextBday.getFullYear() - dob.getFullYear()} years old`;
+
+      // Nostalgia Card
+      const weekday = WEEKDAYS[dob.getDay()];
+      document.getElementById('bornWeekday').textContent = weekday;
+      document.getElementById('bornZodiac').textContent = getWesternZodiac(dob.getDate(), dob.getMonth());
+      const vedic = getVedicRashi(dob.getDate(), dob.getMonth());
+      document.getElementById('bornVedicName').textContent = `${vedic.name} (${vedic.english})`;
+      document.getElementById('bornVedicSymbol').textContent = vedic.symbol;
+      document.getElementById('bornVedicGraha').textContent = vedic.graha;
+      document.getElementById('bornVedicTatva').textContent = vedic.tatva;
+      document.getElementById('bornVedicLetters').textContent = vedic.letters;
+      document.getElementById('bornVedicTrait').textContent = vedic.trait;
+      document.getElementById('bornStone').textContent = BIRTHSTONES[dob.getMonth()];
+      document.getElementById('bornChinese').textContent = CHINESE_ZODIAC[(dob.getFullYear() - 4) % 12];
+      document.getElementById('bornLeaps').textContent = countLeapYearsBetween(dob.getFullYear(), now.getFullYear());
+
+      // Generation & Era Card
+      const birthYear = dob.getFullYear();
+      const gen = getGenerationInfo(birthYear);
+      document.getElementById('genName').textContent = gen.name;
+      document.getElementById('genRangeBadge').textContent = gen.range;
+      document.getElementById('genIcon').textContent = gen.icon;
+      document.getElementById('genTagline').textContent = gen.tagline;
+      document.getElementById('genDecade').textContent = `${Math.floor(birthYear / 10) * 10}s`;
+      document.getElementById('genCentury').textContent = birthYear >= 2001 ? '21st Century' : '20th Century';
+      document.getElementById('genTurningYear').textContent = `${now.getFullYear() - birthYear} yrs`;
+
+      // India Eligibility, Stage Bars & Compact Year Grid
+      renderIndiaEligibility(dob, now);
+      renderLifeJourneyBar(dob, now, ageYearsFloat);
+      renderCompactYearGrid(dob, ageDiff.years);
+
+      // Milestones Tab: Sleep & Total Days
+      document.getElementById('statSleep').textContent = formatNum((totalDays * 24) / 3);
+      document.getElementById('statDays').textContent = formatNum(totalDays);
+
+      const milestones = [
+        { title: '10,000 Days Old', date: new Date(dob.getTime() + 10000 * 86400000) },
+        { title: '15,000 Days Old', date: new Date(dob.getTime() + 15000 * 86400000) },
+        { title: '20,000 Days Old', date: new Date(dob.getTime() + 20000 * 86400000) },
+        { title: '1 Billion Seconds', date: new Date(dob.getTime() + 1000000000 * 1000) },
+      ];
+      document.getElementById('milestonesGrid').innerHTML = milestones.map(m => {
+        const passed = now >= m.date;
+        return `
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-200">${m.title}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${passed ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300'}">
+                ${passed ? 'Reached ✓' : 'Upcoming'}
+              </span>
+            </div>
+            <div class="font-display font-bold text-base text-slate-900 dark:text-white">${formatDisplayDate(m.date)}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('spaceAgeGrid').innerHTML = PLANETS.map(p => {
+        const pAge = totalDays / p.periodDays;
+        return `
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 text-center">
+            <div class="text-2xl mb-1">${p.emoji}</div>
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-300">${p.name}</div>
+            <div class="font-display font-extrabold text-xl text-indigo-600 dark:text-indigo-400 tabular-nums mt-1">${pAge.toFixed(1)}</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400">${p.desc}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Update Share Card Hidden DOM
+      document.getElementById('cardAgeBig').textContent = `${ageDiff.years} Years`;
+      document.getElementById('cardAgeSub').textContent = `${ageDiff.months} Months • ${ageDiff.days} Days`;
+      document.getElementById('cardHeartbeats').textContent = formatNum((totalDays * 24 * 60) * 72);
+      document.getElementById('cardDays').textContent = formatNum(totalDays);
+      const bDaysLeft = Math.ceil((nextBday - now) / 86400000);
+      document.getElementById('cardNextBday').textContent = `In ${bDaysLeft} Days`;
+      document.getElementById('cardBornDay').textContent = weekday;
+      document.getElementById('cardVedicRashi').textContent = `${vedic.name} (${vedic.english})`;
+      document.getElementById('cardVedicMeta').textContent = `${vedic.graha} • ${vedic.tatva}`;
+
+      if (liveInterval) clearInterval(liveInterval);
+      if (decimalInterval) clearInterval(decimalInterval);
+      updateLiveCounter();
+      updateDecimalCounter();
+      liveInterval = setInterval(updateLiveCounter, 1000);
+      decimalInterval = setInterval(updateDecimalCounter, 60);
+    }
+
+    function runCompare() {
+      const valA = document.getElementById('compareDobA').value;
+      const valB = document.getElementById('compareDobB').value;
+      if (!valA || !valB) return;
+
+      const now = new Date();
+      const dA = parseLocalDate(valA);
+      const dB = parseLocalDate(valB);
+
+      const ageA = getExactDiff(dA, now);
+      const ageB = getExactDiff(dB, now);
+      document.getElementById('compareAgeA').textContent = dA <= now ? `${ageA.years}y ${ageA.months}m` : 'Future date';
+      document.getElementById('compareAgeB').textContent = dB <= now ? `${ageB.years}y ${ageB.months}m` : 'Future date';
+
+      const older = dA <= dB ? dA : dB;
+      const younger = dA <= dB ? dB : dA;
+      const olderName = dA <= dB ? 'Person A (You) is' : 'Person B is';
+
+      const diff = getExactDiff(older, younger);
+      const totalDays = Math.round(Math.abs(dA - dB) / 86400000);
+      const totalWeeks = Math.floor(totalDays / 7);
+
+      document.getElementById('compareDiffMain').textContent = `${diff.years} Years, ${diff.months} Months, ${diff.days} Days`;
+      document.getElementById('compareOlderBadge').textContent = totalDays === 0 ? 'Exact Age Twins! 🎉' : `${olderName} older`;
+      document.getElementById('compareTotalDays').textContent = `${formatNum(totalDays)} days apart`;
+      document.getElementById('compareTotalWeeks').textContent = `${formatNum(totalWeeks)} weeks apart`;
+
+      const funYears = (totalDays / 365.2425).toFixed(1);
+      if (totalDays === 0) {
+        document.getElementById('compareFunLine').textContent = 'Whoa! You both were born on the exact same day.';
+      } else if (dA <= dB) {
+        const otherAge = (10 - parseFloat(funYears)).toFixed(1);
+        document.getElementById('compareFunLine').textContent =
+          otherAge >= 0
+            ? `When Person A was 10 years old, Person B was about ${otherAge} years old.`
+            : `When Person A was 10 years old, Person B wasn't even born yet (${Math.abs(otherAge).toFixed(1)} years away)!`;
+      } else {
+        document.getElementById('compareFunLine').textContent =
+          `When Person A was 10 years old, Person B was about ${(10 + parseFloat(funYears)).toFixed(1)} years old.`;
+      }
+    }
+
+    // =========================================================================
+    // 5. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.add('hidden');
+        p.classList.remove('active');
+      });
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        void target.offsetWidth;
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm';
+        } else {
+          btn.className = 'nav-tab-btn px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+        }
+      });
+
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'mobile-tab-btn flex flex-col items-center justify-center gap-1 text-indigo-600 dark:text-indigo-400 font-semibold text-[11px]';
+        } else {
+          btn.className = 'mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium text-[11px]';
+        }
+      });
+    }
+
+    document.querySelectorAll('.nav-tab-btn, .mobile-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Direct DD/MM/YYYY Typing + Auto-Slash Formatting
+    const dobTextInput = document.getElementById('dobTextInput');
+    const dobInput = document.getElementById('dobInput');
+    const tobInput = document.getElementById('tobInput');
+    const errorMsg = document.getElementById('errorMsg');
+
+    dobTextInput.addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 8);
+      let formatted = digits;
+      if (digits.length > 4) {
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+      } else if (digits.length > 2) {
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+      }
+      e.target.value = formatted;
+
+      if (digits.length === 8) {
+        const parsed = parseDMY(formatted, tobInput.value);
+        if (!parsed || parsed > new Date()) {
+          errorMsg.textContent = 'Please enter a valid date of birth in the past (DD/MM/YYYY).';
+          errorMsg.classList.remove('hidden');
+          return;
+        }
+        errorMsg.classList.add('hidden');
+        renderAllDashboard(parsed);
+      }
+    });
+
+    // Calendar Picker Sync
+    dobInput.addEventListener('change', () => {
+      if (!dobInput.value) return;
+      const parsed = parseLocalDate(dobInput.value, tobInput.value);
+      if (parsed > new Date()) {
+        errorMsg.textContent = 'Please select a valid date of birth in the past.';
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+      errorMsg.classList.add('hidden');
+      renderAllDashboard(parsed);
+    });
+
+    tobInput.addEventListener('change', () => {
+      const parsed = parseDMY(dobTextInput.value, tobInput.value) || parseLocalDate(dobInput.value, tobInput.value);
+      if (parsed && parsed <= new Date()) {
+        renderAllDashboard(parsed);
+      }
+    });
+
+    document.getElementById('dobForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const parsed = parseDMY(dobTextInput.value, tobInput.value);
+      if (!parsed || parsed > new Date()) {
+        errorMsg.textContent = 'Please enter a valid date in DD/MM/YYYY format (in the past).';
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+      errorMsg.classList.add('hidden');
+      renderAllDashboard(parsed);
+      switchTab('overview');
+    });
+
+    // Preset Chips
+    document.querySelectorAll('.preset-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const preset = chip.dataset.preset;
+        const parsed = parseDMY(preset, tobInput.value);
+        if (!parsed) return;
+        errorMsg.classList.add('hidden');
+        renderAllDashboard(parsed);
+        switchTab('overview');
+      });
+    });
+
+    // Per-Card Share Buttons (delegated)
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.card-share-btn');
+      if (!btn) return;
+      shareCardAsImage(btn.dataset.shareTarget, btn.dataset.shareTitle);
+    });
+
+    // Life Limit Selector (70, 80, 90, 100)
+    document.querySelectorAll('.life-limit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLifeLimit = Number(btn.dataset.limit);
+        document.querySelectorAll('.life-limit-btn').forEach(b => {
+          if (b === btn) {
+            b.className = 'life-limit-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm font-bold transition-all';
+          } else {
+            b.className = 'life-limit-btn px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+          }
+        });
+        const ageDiff = getExactDiff(currentDob, new Date());
+        renderCompactYearGrid(currentDob, ageDiff.years, currentLifeLimit);
+      });
+    });
+
+    // Year Grid Inspector (Hover & Tap)
+    const yearGridEl = document.getElementById('lifeYearsGrid');
+    const inspectYearCell = (e) => {
+      const cell = e.target.closest('.year-cell');
+      if (!cell) return;
+      const ms = cell.dataset.milestone ? ` • ${cell.dataset.milestone}` : '';
+      document.getElementById('yearInspectorBadge').textContent =
+        `Age ${cell.dataset.age} (${cell.dataset.calYear}) • ${cell.dataset.phase} • ${cell.dataset.status}${ms}`;
+    };
+    yearGridEl.addEventListener('mouseover', inspectYearCell);
+    yearGridEl.addEventListener('click', inspectYearCell);
+
+    // Next Birthday .ics Reminder Download
+    document.getElementById('remindBdayBtn').addEventListener('click', () => {
+      const now = new Date();
+      let nextBday = new Date(now.getFullYear(), currentDob.getMonth(), currentDob.getDate());
+      if (now >= nextBday) nextBday = new Date(now.getFullYear() + 1, currentDob.getMonth(), currentDob.getDate());
+      const y = nextBday.getFullYear();
+      const m = pad(nextBday.getMonth() + 1);
+      const d = pad(nextBday.getDate());
+      const turning = y - currentDob.getFullYear();
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//knowyourage.in//Birthday Reminder//EN',
+        'BEGIN:VEVENT',
+        `DTSTART;VALUE=DATE:${y}${m}${d}`,
+        `SUMMARY:🎂 Turning ${turning} Today!`,
+        'DESCRIPTION:Generated by knowyourage.in',
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `birthday-${y}-${m}-${d}.ics`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Birthday reminder (.ics) downloaded!');
+    });
+
+    // Compare Listeners
+    document.getElementById('compareBtn').addEventListener('click', runCompare);
+    document.getElementById('compareDobA').addEventListener('change', runCompare);
+    document.getElementById('compareDobB').addEventListener('change', runCompare);
+    document.getElementById('swapCompareBtn').addEventListener('click', () => {
+      const a = document.getElementById('compareDobA');
+      const b = document.getElementById('compareDobB');
+      [a.value, b.value] = [b.value, a.value];
+      runCompare();
+    });
+
+    // Manual Theme Toggle (Always starts in Light Mode on load)
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Copy Shareable Link
+    document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+      const label = document.getElementById('copyLinkText');
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        label.textContent = 'Copied!';
+        showToast('Shareable link copied!');
+        setTimeout(() => { label.textContent = 'Copy Link'; }, 1800);
+      } catch (e) {
+        showToast('Copy from address bar');
+      }
+    });
+
+    // Global 9:16 Story Card Share
+    document.getElementById('shareCardBtn').addEventListener('click', async () => {
+      const btnText = document.getElementById('shareBtnText');
+      const originalText = btnText.textContent;
+      btnText.textContent = 'Generating...';
+      await shareCardAsImage('shareCardCanvas', 'story-card');
+      btnText.textContent = originalText;
+    });
+
+    // Initial Boot (Always Light Mode)
+    window.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.classList.remove('dark');
+
+      const todayStr = toInputDateString(new Date());
+      dobInput.setAttribute('max', todayStr);
+      document.getElementById('compareDobA').setAttribute('max', todayStr);
+      document.getElementById('compareDobB').setAttribute('max', todayStr);
+
+      let initialStr = '2000-01-01';
+      try {
+        const urlDob = new URLSearchParams(window.location.search).get('dob');
+        const savedDob = localStorage.getItem('kya_last_dob');
+        if (urlDob && /^\d{4}-\d{2}-\d{2}$/.test(urlDob)) initialStr = urlDob;
+        else if (savedDob && /^\d{4}-\d{2}-\d{2}$/.test(savedDob)) initialStr = savedDob;
+      } catch (e) {}
+
+      document.getElementById('compareDobA').value = initialStr;
+      document.getElementById('compareDobB').value = '1998-06-15';
+      renderAllDashboard(parseLocalDate(initialStr));
+      runCompare();
+    });
+  </script>
 </body>
 </html>
