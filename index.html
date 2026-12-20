@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>knowyourage.in — Interactive Life &amp; Age Utility Hub</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <meta name="description" content="Calculate your exact live age down to the millisecond, explore your life in years, space age, India eligibility checks, and compare ages with friends." />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -114,7 +116,8 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand Logo -->
       <a href="#" class="flex items-center gap-2.5 group shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+        <img src="favicon.png" alt="knowyourage.in logo" class="w-9 h-9 rounded-xl object-cover shadow-lg shadow-indigo-500/20" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div style="display:none" class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 items-center justify-center shadow-lg shadow-indigo-500/25">
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
           </svg>
@@ -270,7 +273,7 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <h2 class="font-display font-bold text-lg">Your Exact Age Right Now</h2>
-              <p id="selectedDobLabel" class="text-xs text-indigo-100/90 mt-0.5">Born on --</p>
+              <p id="selectedDobLabel" class="text-xs text-indigo-100/90 mt-0.5">Enter your Date of Birth above</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" data-share-target="card-exact-age" data-share-title="my-exact-age" title="Share this card as Image" class="no-capture card-share-btn px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1 transition-colors">
@@ -909,7 +912,7 @@
     // =========================================================================
     // 1. STATE & CONSTANTS
     // =========================================================================
-    let currentDob = new Date(2000, 0, 1, 0, 0, 0, 0);
+    let currentDob = null;
     let currentLifeLimit = 70;
     let liveInterval = null;
     let decimalInterval = null;
@@ -1276,12 +1279,12 @@
 
       const container = document.getElementById('lifeYearsGrid');
       const frag = document.createDocumentFragment();
-      const birthYear = dob.getFullYear();
+      const birthYear = dob ? dob.getFullYear() : null;
 
       for (let yr = 1; yr <= totalYearsGrid; yr++) {
-        const calYear = birthYear + yr;
-        const isCurrent = yr === yearsLived + 1 && yearsLived < totalYearsGrid;
-        const isLived = yr <= yearsLived;
+        const calYear = birthYear !== null ? birthYear + yr : null;
+        const isCurrent = dob !== null && yr === yearsLived + 1 && yearsLived < totalYearsGrid;
+        const isLived = dob !== null && yr <= yearsLived;
         const ms = milestoneMap[yr];
 
         const cell = document.createElement('button');
@@ -1296,14 +1299,14 @@
 
         cell.className = `year-cell p-2 flex flex-col items-center justify-center text-center relative ${styleCls}`;
         cell.dataset.age = yr;
-        cell.dataset.calYear = calYear;
-        cell.dataset.status = isCurrent ? 'Current Year' : (isLived ? 'Lived' : 'Future');
+        cell.dataset.calYear = calYear !== null ? calYear : `Yr ${yr}`;
+        cell.dataset.status = !dob ? 'Waiting for DOB' : (isCurrent ? 'Current Year' : (isLived ? 'Lived' : 'Future'));
         cell.dataset.phase = getYearPhaseLabel(yr);
         cell.dataset.milestone = ms ? ms.title : '';
 
         cell.innerHTML = `
           <span class="font-display font-extrabold text-xs sm:text-sm leading-none tabular-nums">${yr}</span>
-          <span class="text-[9px] sm:text-[10px] opacity-80 mt-0.5 tabular-nums">${calYear}</span>
+          <span class="text-[9px] sm:text-[10px] opacity-80 mt-0.5 tabular-nums">${calYear !== null ? calYear : `Yr ${yr}`}</span>
           ${ms ? `<span class="absolute -top-1 -right-1 text-[10px]" title="${ms.title}">${ms.icon}</span>` : ''}
         `;
 
@@ -1312,12 +1315,17 @@
 
       container.innerHTML = '';
       container.appendChild(frag);
-      const displayAge = Math.min(totalYearsGrid, yearsLived + 1);
-      document.getElementById('yearInspectorBadge').textContent =
-        `Current: Age ${displayAge} (${birthYear + displayAge}) • ${getYearPhaseLabel(displayAge)}`;
+      if (!dob) {
+        document.getElementById('yearInspectorBadge').textContent = 'Enter DOB to highlight your lived years';
+      } else {
+        const displayAge = Math.min(totalYearsGrid, yearsLived + 1);
+        document.getElementById('yearInspectorBadge').textContent =
+          `Current: Age ${displayAge} (${birthYear + displayAge}) • ${getYearPhaseLabel(displayAge)}`;
+      }
     }
 
     function updateDecimalCounter() {
+      if (!currentDob) return;
       const now = new Date();
       if (currentDob > now) return;
       const ms = now - currentDob;
@@ -1326,6 +1334,7 @@
     }
 
     function updateLiveCounter() {
+      if (!currentDob) return;
       const now = new Date();
       if (currentDob > now) return;
 
@@ -1386,15 +1395,20 @@
       const ageDiff = getExactDiff(dob, now);
       const ageYearsFloat = totalDays / 365.2425;
 
-      // Sync both inputs
-      document.getElementById('dobInput').value = toInputDateString(dob);
+      // Sync both inputs & Compare Person A if empty
+      const isoStr = toInputDateString(dob);
+      document.getElementById('dobInput').value = isoStr;
       document.getElementById('dobTextInput').value = toDMYString(dob);
+      const cmpA = document.getElementById('compareDobA');
+      if (cmpA && !cmpA.value) {
+        cmpA.value = isoStr;
+        runCompare();
+      }
 
-      // Save to localStorage & update URL query cleanly
+      // Update URL query cleanly
       try {
-        localStorage.setItem('kya_last_dob', toInputDateString(dob));
         const url = new URL(window.location.href);
-        url.searchParams.set('dob', toInputDateString(dob));
+        url.searchParams.set('dob', isoStr);
         window.history.replaceState({}, '', url);
       } catch (e) {}
 
@@ -1665,7 +1679,7 @@
             b.className = 'life-limit-btn px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
           }
         });
-        const ageDiff = getExactDiff(currentDob, new Date());
+        const ageDiff = currentDob ? getExactDiff(currentDob, new Date()) : { years: 0 };
         renderCompactYearGrid(currentDob, ageDiff.years, currentLifeLimit);
       });
     });
@@ -1684,6 +1698,10 @@
 
     // Next Birthday .ics Reminder Download
     document.getElementById('remindBdayBtn').addEventListener('click', () => {
+      if (!currentDob) {
+        showToast('Please enter your Date of Birth first!');
+        return;
+      }
       const now = new Date();
       let nextBday = new Date(now.getFullYear(), currentDob.getMonth(), currentDob.getDate());
       if (now >= nextBday) nextBday = new Date(now.getFullYear() + 1, currentDob.getMonth(), currentDob.getDate());
@@ -1744,6 +1762,10 @@
 
     // Global 9:16 Story Card Share
     document.getElementById('shareCardBtn').addEventListener('click', async () => {
+      if (!currentDob) {
+        showToast('Please enter your Date of Birth first!');
+        return;
+      }
       const btnText = document.getElementById('shareBtnText');
       const originalText = btnText.textContent;
       btnText.textContent = 'Generating...';
@@ -1751,7 +1773,7 @@
       btnText.textContent = originalText;
     });
 
-    // Initial Boot (Always Light Mode)
+    // Initial Boot (Always Light Mode, No Default Date)
     window.addEventListener('DOMContentLoaded', () => {
       document.documentElement.classList.remove('dark');
 
@@ -1760,18 +1782,20 @@
       document.getElementById('compareDobA').setAttribute('max', todayStr);
       document.getElementById('compareDobB').setAttribute('max', todayStr);
 
-      let initialStr = '2000-01-01';
+      let urlDobStr = null;
       try {
         const urlDob = new URLSearchParams(window.location.search).get('dob');
-        const savedDob = localStorage.getItem('kya_last_dob');
-        if (urlDob && /^\d{4}-\d{2}-\d{2}$/.test(urlDob)) initialStr = urlDob;
-        else if (savedDob && /^\d{4}-\d{2}-\d{2}$/.test(savedDob)) initialStr = savedDob;
+        if (urlDob && /^\d{4}-\d{2}-\d{2}$/.test(urlDob)) urlDobStr = urlDob;
       } catch (e) {}
 
-      document.getElementById('compareDobA').value = initialStr;
-      document.getElementById('compareDobB').value = '1998-06-15';
-      renderAllDashboard(parseLocalDate(initialStr));
-      runCompare();
+      if (urlDobStr) {
+        document.getElementById('compareDobA').value = urlDobStr;
+        renderAllDashboard(parseLocalDate(urlDobStr));
+      } else {
+        dobTextInput.value = '';
+        dobInput.value = '';
+        renderCompactYearGrid(null, 0, currentLifeLimit);
+      }
     });
   </script>
 </body>
