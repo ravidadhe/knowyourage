@@ -3,9 +3,105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>knowyourage.in — Interactive Life &amp; Age Utility Hub</title>
+  <title>knowyourage.in — Exact Age Calculator, Life Grid &amp; Vedic Rashi Hub</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='55%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M32 21v12l8 4' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <meta name="description" content="Calculate your exact live age down to the millisecond, explore your life in years, space age, India eligibility checks, and compare ages with friends." />
+  <meta name="description" content="Calculate your exact live age in years, months, days, and live decimal seconds. Explore your 70/80/90/100-year Life Grid, Indian Vedic Rashi, relatable life stats, and compare two ages online." />
+  <meta name="keywords" content="age calculator, exact age calculator, knowyourage, date of birth calculator, life in years grid, vedic rashi calculator, age difference calculator, birthday countdown" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://knowyourage.in/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="knowyourage.in" />
+  <meta property="og:title" content="knowyourage.in — Exact Age Calculator, Life Grid &amp; Vedic Rashi" />
+  <meta property="og:description" content="Live age counter, compact 70-100 year Life Grid, Indian Vedic Surya Rashi, relatable biological stats, and one-click shareable image cards." />
+  <meta property="og:url" content="https://knowyourage.in/" />
+  <meta property="og:image" content="https://knowyourage.in/favicon.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="knowyourage.in — Interactive Life &amp; Age Utility Hub" />
+  <meta name="twitter:description" content="Calculate your exact age live, visualize your life in years, check your Vedic Rashi, and share your life stats card." />
+  <meta name="twitter:image" content="https://knowyourage.in/favicon.png" />
+
+  <!-- Google AdSense Verification / Script Placeholder (Uncomment & add your pub ID when approved)
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+
+  <!-- Structured Data: WebApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "knowyourage.in — Exact Age & Life Utility Hub",
+        "url": "https://knowyourage.in/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free online exact age calculator with live decimal precision, compact 70-100 year Life Grid, Indian Vedic Surya Rashi, age comparison, and shareable PNG cards."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does knowyourage.in calculate exact chronological age?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our engine calculates your exact chronological age in years, months, and days by accounting for varying month lengths (28, 29, 30, or 31 days) and all leap years between your birth date and today, plus optional birth time down to the second."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are leap years handled in the age calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every leap year (divisible by 4, except century years not divisible by 400) is counted accurately in your total days lived, decimal age (365.2425 days/year), and total leap years lived through."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Surya Rashi and Chandra Rashi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Surya Rashi (Solar Vedic Sign) is determined by the Sun's sidereal position on your birth date, making it accurate from your Date of Birth alone. Chandra Rashi (Moon Sign) depends on your exact birth time and birthplace."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the 70, 80, 90, or 100-year Life Grid work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Life Grid visualizes your lifespan as individual year tiles (70 years by default, or switchable to 80, 90, or 100). Completed years are highlighted in indigo, your current year pulses in emerald, and future years remain open to plan ahead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I compare two dates of birth or share my age stats?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the Compare tab to find the exact difference in years, months, days, and weeks between any two birthdates, and click the Share button on any card to download or share a PNG image."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my Date of Birth stored on any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All age, Vedic Rashi, and life grid calculations run 100% locally inside your browser. Your birth date is never uploaded to any external server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -767,7 +863,137 @@
       </section>
     </div>
 
+    <!-- AdSense Slot 1: Responsive Display Banner (Zero CLS Reserved Height) -->
+    <div aria-label="Advertisement" class="rounded-2xl bg-slate-100/70 dark:bg-slate-900/40 border border-dashed border-slate-300/80 dark:border-slate-800 p-3 text-center min-h-[100px] flex flex-col items-center justify-center">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Advertisement</span>
+      <!-- Paste AdSense Responsive <ins class="adsbygoogle"> unit here -->
+    </div>
+
+    <!-- SEO & AdSense Editorial Guide Section -->
+    <section aria-labelledby="guide-heading" class="rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Complete Age &amp; Life Guide</span>
+        <h2 id="guide-heading" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+          How Exact Chronological Age, Leap Years &amp; Life Mapping Work
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          Knowing your age in years is only half the story. <strong>knowyourage.in</strong> calculates your exact chronological age down to the second, maps your lived years on an interactive grid, and blends cultural context like Indian Vedic Rashi and generational cohorts — all privately inside your browser.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-5 space-y-2">
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">1. Calendar-Accurate Age Math</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Because months vary between 28, 29, 30, and 31 days, our calculator borrows exact days from the previous calendar month and factors in every leap year since your birth year for 100% accurate totals.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-5 space-y-2">
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">2. The 70–100 Year Life Grid</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Visualizing your life in 70, 80, 90, or 100 year tiles turns abstract time into clear perspective. See which decade you are in, highlight milestone years, and track your current year live.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-5 space-y-2">
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">3. Vedic Surya Rashi &amp; Stats</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Instantly discover your approximate sidereal Surya Rashi, ruling Graha (planet), Tatva (element), and traditional Naam Akshar, alongside resting heartbeats, breaths, and sleep hours.
+          </p>
+        </article>
+      </div>
+
+      <!-- AdSense Slot 2: In-Content Responsive Slot -->
+      <div aria-label="Advertisement" class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-300/80 dark:border-slate-800 p-3 text-center min-h-[100px] flex flex-col items-center justify-center">
+        <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Advertisement</span>
+        <!-- Paste AdSense In-Article <ins class="adsbygoogle"> unit here -->
+      </div>
+
+      <!-- Frequently Asked Questions (Matches FAQPage JSON-LD) -->
+      <div class="pt-2 space-y-3">
+        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Frequently Asked Questions</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <details class="group rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4">
+            <summary class="font-display font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>How does knowyourage.in calculate exact chronological age?</span>
+              <span class="text-indigo-500 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Our engine calculates your exact chronological age in years, months, and days by accounting for varying month lengths (28, 29, 30, or 31 days) and all leap years between your birth date and today, plus optional birth time down to the second.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4">
+            <summary class="font-display font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>How are leap years handled in the age calculator?</span>
+              <span class="text-indigo-500 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Every leap year (divisible by 4, except century years not divisible by 400) is counted accurately in your total days lived, decimal age (365.2425 days/year), and total leap years lived through.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4">
+            <summary class="font-display font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>What is the difference between Surya Rashi and Chandra Rashi?</span>
+              <span class="text-indigo-500 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Surya Rashi (Solar Vedic Sign) is determined by the Sun's sidereal position on your birth date, making it accurate from your Date of Birth alone. Chandra Rashi (Moon Sign) depends on your exact birth time and birthplace.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4">
+            <summary class="font-display font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>How does the 70, 80, 90, or 100-year Life Grid work?</span>
+              <span class="text-indigo-500 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              The Life Grid visualizes your lifespan as individual year tiles (70 years by default, or switchable to 80, 90, or 100). Completed years are highlighted in indigo, your current year pulses in emerald, and future years remain open to plan ahead.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4">
+            <summary class="font-display font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>Can I compare two dates of birth or share my age stats?</span>
+              <span class="text-indigo-500 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Yes. Use the Compare tab to find the exact difference in years, months, days, and weeks between any two birthdates, and click the Share button on any card to download or share a PNG image.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-4">
+            <summary class="font-display font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>Is my Date of Birth stored on any server?</span>
+              <span class="text-indigo-500 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              No. All age, Vedic Rashi, and life grid calculations run 100% locally inside your browser. Your birth date is never uploaded to any external server.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- AdSense Policy-Compliant Footer -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <span class="font-display font-bold text-slate-800 dark:text-slate-200">knowyourage.in</span> — Fast, privacy-first exact age &amp; life visualization tools.
+      </div>
+      <nav aria-label="Footer Navigation" class="flex flex-wrap items-center justify-center gap-4 font-medium">
+        <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
+        <a href="privacy-policy.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy Policy</a>
+        <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+        <a href="resume-maker.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Resume Maker</a>
+        <a href="sitemap.xml" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
 
   <!-- Toast Notification -->
   <div id="toastBanner" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300">
