@@ -1405,13 +1405,6 @@
         runCompare();
       }
 
-      // Update URL query cleanly
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('dob', isoStr);
-        window.history.replaceState({}, '', url);
-      } catch (e) {}
-
       // Label
       const timeStr = document.getElementById('tobInput').value;
       const hasCustomTime = timeStr && timeStr !== '00:00';
@@ -1751,7 +1744,11 @@
     document.getElementById('copyLinkBtn').addEventListener('click', async () => {
       const label = document.getElementById('copyLinkText');
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        const shareUrl = new URL(window.location.origin + window.location.pathname);
+        if (currentDob) {
+          shareUrl.searchParams.set('dob', toInputDateString(currentDob));
+        }
+        await navigator.clipboard.writeText(shareUrl.toString());
         label.textContent = 'Copied!';
         showToast('Shareable link copied!');
         setTimeout(() => { label.textContent = 'Copy Link'; }, 1800);
